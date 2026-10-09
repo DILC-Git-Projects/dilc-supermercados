@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comparativo de ofertas de supermercado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #F1F4F6;
+  --surface: #FFFFFF;
+  --ink: #12303F;
+  --ink-2: #4A6270;
+  --line: #D6DEE3;
+  --track: #E3EAEE;
+  --bar: #A9BAC4;
+  --best: #1B7F4B;
+  --best-bg: #DFF2E8;
+  --warn: #8A5700;
+  --warn-bg: #FFF0CC;
+  --err: #B3261E;
+  --err-bg: #FDE7E5;
+  --focus: #2F6FED;
+  --c-mialich: #C2362B;
+  --c-savegnago: #1F5FBF;
+  --c-elzio: #C98A00;
+  --c-x1: #7A4FB5;
+  --c-x2: #0E8A8A;
+  --c-x3: #8A6B3B;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1A21;
+    --surface: #15252E;
+    --ink: #E6EEF2;
+    --ink-2: #9DB2BE;
+    --line: #28414E;
+    --track: #1F3441;
+    --bar: #4A6878;
+    --best: #5BD394;
+    --best-bg: #123626;
+    --warn: #F0B84A;
+    --warn-bg: #3A2E10;
+    --err: #FF8A80;
+    --err-bg: #3D1B19;
+    --focus: #7FB0FF;
+    --c-mialich: #FF7A6E;
+    --c-savegnago: #6FA3FF;
+    --c-elzio: #F0B84A;
+    --c-x1: #B99BE8;
+    --c-x2: #4FD1D1;
+    --c-x3: #D2B27A;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1A21;
+  --surface: #15252E;
+  --ink: #E6EEF2;
+  --ink-2: #9DB2BE;
+  --line: #28414E;
+  --track: #1F3441;
+  --bar: #4A6878;
+  --best: #5BD394;
+  --best-bg: #123626;
+  --warn: #F0B84A;
+  --warn-bg: #3A2E10;
+  --err: #FF8A80;
+  --err-bg: #3D1B19;
+  --focus: #7FB0FF;
+  --c-mialich: #FF7A6E;
+  --c-savegnago: #6FA3FF;
+  --c-elzio: #F0B84A;
+  --c-x1: #B99BE8;
+  --c-x2: #4FD1D1;
+  --c-x3: #D2B27A;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: inherit; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+h1, h2, h3, .valor b {
+  font-family: 'Bricolage Grotesque', 'Public Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.1; margin: 0; font-weight: 700; }
+h2 { font-size: 1.35rem; margin: 0 0 .5rem; font-weight: 700; }
+h3 { font-size: 1.15rem; margin: 0; font-weight: 700; }
+p { margin: 0 0 .6rem; }
+.muted { color: var(--ink-2); }
+.app { max-width: 1200px; margin: 0 auto; padding: 1.25rem clamp(1rem, 3vw, 2rem) 3rem; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.topo p { margin: .3rem 0 0; }
+.abas { display: flex; gap: .25rem; margin: 1.25rem 0 1.5rem; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.abas button {
+  background: none; border: 0; border-bottom: 3px solid transparent; color: var(--ink-2);
+  font: inherit; font-weight: 500; padding: .6rem .9rem; cursor: pointer; white-space: nowrap;
+}
+.abas button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+
+.btn, .btn-sec {
+  font: inherit; font-weight: 600; border-radius: 6px; padding: .55rem .95rem; cursor: pointer; border: 1px solid var(--ink);
+}
+.btn { background: var(--ink); color: var(--bg); }
+.btn-sec { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn-sec:hover { border-color: var(--ink-2); }
+.btn-sec.perigo { color: var(--err); }
+.mini { padding: .2rem .55rem; font-size: .8rem; }
+
+input[type="search"], input[type="text"], textarea, select {
+  width: 100%; background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 6px; padding: .55rem .7rem; font: inherit;
+}
+textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; line-height: 1.45; resize: vertical; }
+.campo { display: block; margin-bottom: 1rem; }
+.campo > span { display: block; font-weight: 600; margin-bottom: .3rem; }
+fieldset { border: 0; border-top: 1px solid var(--line); margin: 1rem 0 0; padding: 1rem 0 0; min-width: 0; }
+legend { font-weight: 600; padding: 0 .4rem 0 0; }
+.check { display: flex; gap: .5rem; align-items: flex-start; margin: .3rem 0; cursor: pointer; }
+.check input { margin-top: .3rem; }
+.mfiltro { margin-bottom: .9rem; }
+.mnome { display: flex; align-items: center; gap: .5rem; font-weight: 600; }
+.dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; flex: none; }
+
+.comparar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+@media (min-width: 900px) {
+  .comparar { grid-template-columns: 17rem minmax(0, 1fr); gap: 2.5rem; }
+  .filtros { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1rem); align-self: start; }
+}
+.aviso { background: var(--warn-bg); color: var(--warn); border-radius: 6px; padding: .7rem .9rem; margin-bottom: 1rem; }
+.aviso button { margin-left: .5rem; }
+.vazio { padding: 2rem 0; }
+
+.grupo { padding: 1.25rem 0; border-top: 1px solid var(--line); }
+.grupo:first-child { border-top: 0; padding-top: 0; }
+.grupo > header { margin-bottom: .7rem; }
+.grupo > header p { margin: .15rem 0 0; }
+.linha {
+  display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: .25rem 1rem;
+  padding: .7rem 0; align-items: start;
+}
+.linha + .linha { border-top: 1px solid var(--track); }
+.mercado { display: flex; align-items: center; gap: .5rem; font-weight: 600; }
+.nome { font-weight: 500; }
+.det { font-size: .88rem; color: var(--ink-2); }
+.det b { color: var(--ink); font-weight: 600; }
+.barra { height: 6px; border-radius: 3px; background: var(--track); margin: .45rem 0 .3rem; overflow: hidden; }
+.barra span { display: block; height: 100%; background: var(--bar); border-radius: 3px; }
+@media (prefers-reduced-motion: no-preference) { .barra span { transition: width .25s ease; } }
+.melhor .barra span { background: var(--best); }
+.valor { text-align: right; white-space: nowrap; }
+.valor b { font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.valor span { color: var(--ink-2); font-size: .85rem; margin-left: .15rem; }
+.valor em { display: block; font-style: normal; font-size: .82rem; color: var(--ink-2); }
+.melhor .valor b { color: var(--best); }
+.pill { display: inline-block; background: var(--best-bg); color: var(--best); border-radius: 99px; padding: .05rem .55rem; font-size: .78rem; font-weight: 600; margin-left: .4rem; }
+.tag { display: inline-block; background: var(--warn-bg); color: var(--warn); border-radius: 4px; padding: .05rem .5rem; font-size: .78rem; margin: .15rem .3rem 0 0; }
+.tag.venc { background: var(--err-bg); color: var(--err); }
+.nota { font-size: .85rem; color: var(--ink-2); }
+s { color: var(--ink-2); }
+details.outros { margin-top: .5rem; }
+details.outros summary { cursor: pointer; color: var(--ink-2); font-size: .88rem; }
+@media (max-width: 640px) {
+  .linha { grid-template-columns: minmax(0, 1fr) auto; }
+  .linha .info { grid-column: 1 / -1; grid-row: 2; }
+  .valor { grid-row: 1; grid-column: 2; }
+}
+
+.placar { margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.placar h3 { margin-bottom: .3rem; }
+.pl { display: grid; grid-template-columns: 6.5rem 1fr 1.5rem; gap: .5rem; align-items: center; margin: .35rem 0; font-size: .9rem; }
+.pl .barra { margin: 0; }
+.pl .barra span { background: var(--ink-2); }
+.pl b { text-align: right; font-variant-numeric: tabular-nums; }
+
+.tabela-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 64rem; font-size: .88rem; }
+th { text-align: left; font-weight: 600; color: var(--ink-2); padding: .55rem .6rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: .45rem .6rem; border-bottom: 1px solid var(--track); vertical-align: top; }
+td input { padding: .3rem .45rem; font-size: .85rem; min-width: 10rem; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.barra-tabela { display: flex; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: .75rem; flex-wrap: wrap; }
+.barra-tabela .campo { margin: 0; flex: 1 1 16rem; max-width: 26rem; }
+
+.duas { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .duas { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.acoes { display: flex; flex-wrap: wrap; gap: .6rem; margin: .8rem 0; align-items: center; }
+.modo { display: flex; gap: 1.2rem; flex-wrap: wrap; border: 0; padding: 0; margin: .8rem 0 0; }
+.rel { margin-top: 1rem; }
+.rel .ok { color: var(--best); font-weight: 600; }
+.rel ul { margin: .3rem 0 .8rem; padding-left: 1.2rem; }
+.rel .err li { color: var(--err); }
+.rel .av li { color: var(--warn); }
+pre { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: .8rem; overflow-x: auto; font-size: .8rem; line-height: 1.45; }
+ol.passos { padding-left: 1.2rem; }
+ol.passos li { margin-bottom: .3rem; }
+.agrupar { border-top: 1px solid var(--line); margin: 1.5rem 0 1.75rem; padding-top: 1.25rem; }
+.sug { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; padding: .65rem 0; border-top: 1px solid var(--track); }
+.sug > div:first-child { flex: 1 1 22rem; }
+.sug .acoes { margin: 0; }
+.juntar-manual { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; margin-top: 1rem; }
+.juntar-manual .campo { margin: 0; flex: 1 1 14rem; }
+.lista-compras { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 960px) { .lista-compras { grid-template-columns: 22rem minmax(0, 1fr); gap: 2.5rem; } }
+.add-item { display: grid; grid-template-columns: minmax(0, 1fr) 6rem 5rem; gap: .6rem; align-items: end; margin-top: 1rem; }
+.add-item .campo { margin: 0; }
+.add-item .btn { grid-column: 1 / -1; }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem 4.5rem auto; gap: .5rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--track); }
+.item .inome { font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+.chips-wrap { margin-top: 1rem; }
+.chips-wrap summary { cursor: pointer; color: var(--ink-2); font-size: .9rem; }
+#chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+.chip { font: inherit; font-size: .85rem; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; cursor: pointer; }
+.chip:hover { border-color: var(--ink-2); }
+.cesta h3 { margin: 1.5rem 0 .3rem; }
+.cesta h3:first-child { margin-top: 0; }
+.mixm { padding: .8rem 0; border-top: 1px solid var(--line); }
+.mixm .mnome { justify-content: space-between; }
+.mixm ul { list-style: none; margin: .4rem 0 0; padding: 0; }
+.mixm li { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; border-top: 1px solid var(--track); }
+.mixm li > div { min-width: 0; }
+.mixm li b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.cel-melhor { background: var(--best-bg); }
+td.cel-melhor b { color: var(--best); }
+td input[type="checkbox"] { min-width: 0; width: auto; }
+details.detalhe { margin-top: 1.2rem; }
+details.detalhe summary { cursor: pointer; color: var(--ink-2); font-size: .9rem; margin-bottom: .6rem; }
+.passo-extrato { border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; margin-bottom: 1.5rem; background: var(--surface); }
+.passo-extrato h3 { margin-bottom: .3rem; }
+.arq-preview { display: flex; align-items: center; gap: .75rem; margin-top: .8rem; }
+.arq-preview img { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); }
+.arq-preview .arq-icone { width: 56px; height: 56px; border-radius: 6px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; color: var(--ink-2); background: var(--track); flex: none; }
+.arq-preview .arq-info { min-width: 0; }
+.arq-preview .arq-info div:first-child { font-weight: 600; overflow-wrap: anywhere; }
+h2 + p + .passo-extrato { margin-top: 1rem; }
+.auto-extracao { margin-top: 1rem; }
+.duas-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+@media (max-width: 560px) { .duas-col { grid-template-columns: 1fr; } }
+.passo2 { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topo">
+    <div>
+      <h1>Comparativo de ofertas</h1>
+      <p id="resumo" class="muted"></p>
+    </div>
+    <button type="button" id="btn-tema" class="btn-sec" aria-label="Alternar tema claro, escuro ou automático">Tema: automático</button>
+  </header>
+
+  <nav class="abas" role="tablist" aria-label="Seções">
+    <button type="button" role="tab" data-aba="comparar">Comparar</button>
+    <button type="button" role="tab" data-aba="lista">Lista de compras</button>
+    <button type="button" role="tab" data-aba="ofertas">Ofertas</button>
+    <button type="button" role="tab" data-aba="importar">Importar</button>
+    <button type="button" role="tab" data-aba="contrato">Contrato JSON</button>
+  </nav>
+
+  <main>
+    <section id="painel-comparar" data-painel="comparar" class="comparar">
+      <aside class="filtros" aria-label="Filtros">
+        <label class="campo"><span>Buscar produto</span>
+          <input type="search" id="busca" placeholder="café, arroz, ketchup" autocomplete="off">
+        </label>
+        <fieldset id="filtro-mercados"></fieldset>
+        <fieldset>
+          <legend>Exibição</legend>
+          <label class="check"><input type="checkbox" id="so2"> Só produtos em 2 ou mais mercados</label>
+          <label class="check"><input type="checkbox" id="ocultar-vencidas"> Ocultar ofertas vencidas</label>
+        </fieldset>
+        <fieldset>
+          <label class="campo" style="margin:0"><span>Ordenar por</span>
+            <select id="ordem">
+              <option value="diferenca">Maior diferença de preço</option>
+              <option value="az">Nome (A a Z)</option>
+            </select>
+          </label>
+        </fieldset>
+        <div id="placar" class="placar"></div>
+      </aside>
+      <div class="lista">
+        <div id="aviso-sugestoes"></div>
+        <div id="aviso-vencidas"></div>
+        <div id="grupos"></div>
+      </div>
+    </section>
+
+    <section id="painel-lista" data-painel="lista" hidden>
+      <div class="lista-compras">
+        <div class="montar">
+          <h2>Lista de compras</h2>
+          <p class="muted">Monte a lista e veja quanto ela custa em cada mercado e quanto se economiza comprando cada item onde está mais barato.</p>
+          <fieldset id="lista-clubes"></fieldset>
+          <div class="add-item">
+            <label class="campo"><span>Produto</span><input type="text" id="li-grupo" list="lista-grupos" placeholder="ex.: Café" autocomplete="off"></label>
+            <label class="campo"><span>Quantidade</span><input type="text" id="li-qtd" inputmode="decimal" placeholder="500"></label>
+            <label class="campo"><span>Unidade</span>
+              <select id="li-un"><option value="g">g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="un">un</option></select>
+            </label>
+            <button type="button" class="btn" id="btn-add-item">Adicionar à lista</button>
+          </div>
+          <details class="chips-wrap"><summary id="chips-resumo">Produtos comparáveis</summary><div id="chips"></div></details>
+          <p class="nota" id="li-msg" aria-live="polite"></p>
+          <div id="itens-lista"></div>
+          <div class="acoes"><button type="button" class="btn-sec perigo" id="btn-limpar-lista">Limpar lista</button></div>
+        </div>
+        <div id="cesta" class="cesta" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="painel-ofertas" data-painel="ofertas" hidden>
+      <h2>Ofertas carregadas</h2>
+      <p class="muted">Confira a extração. A coluna “Grupo” define quais produtos são comparados entre si.</p>
+      <div class="agrupar">
+        <h3>Casamento de produtos</h3>
+        <p class="muted">Juntar grupos faz produtos equivalentes serem comparados. O app lembra suas escolhas e as aplica sozinho nos próximos encartes.</p>
+        <div id="sugestoes"></div>
+        <div class="juntar-manual">
+          <label class="campo"><span>Juntar o grupo</span><input type="text" id="jg-de" list="lista-grupos" placeholder="grupo de origem" autocomplete="off"></label>
+          <label class="campo"><span>Em</span><input type="text" id="jg-para" list="lista-grupos" placeholder="grupo de destino" autocomplete="off"></label>
+          <button type="button" class="btn" id="btn-juntar">Juntar</button>
+        </div>
+        <datalist id="lista-grupos"></datalist>
+        <p class="nota" id="jg-msg" aria-live="polite"></p>
+        <div class="acoes">
+          <span class="nota" id="regras-info"></span>
+          <button type="button" class="btn-sec mini perigo" id="btn-esquecer">Esquecer regras</button>
+        </div>
+      </div>
+      <div class="barra-tabela">
+        <label class="campo"><span>Filtrar</span><input type="search" id="filtro-tabela" placeholder="mercado, produto, marca ou grupo" autocomplete="off"></label>
+        <span id="contagem-tabela" class="muted"></span>
+      </div>
+      <div class="tabela-wrap">
+        <table>
+          <thead><tr>
+            <th>Mercado</th><th>Pág.</th><th>Produto</th><th>Grupo</th><th>Embalagem</th><th>Por peso</th>
+            <th>Normal</th><th>Clube/cartão</th><th>Preço base</th><th>Condição / observação</th><th>Validade</th><th></th>
+          </tr></thead>
+          <tbody id="corpo-tabela"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="painel-importar" data-painel="importar" hidden>
+      <div class="duas">
+        <div>
+          <h2>Importar ofertas</h2>
+
+          <div class="passo-extrato">
+            <h3>1. Extrair o encarte no chat</h3>
+            <p class="muted">Selecione o PDF ou a imagem do encarte, copie o prompt e anexe o mesmo arquivo numa conversa com o Claude junto com o prompt. Cole o JSON que voltar no passo 2.</p>
+            <input type="file" id="arq-encarte" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,application/pdf,image/*" aria-label="Selecionar PDF ou imagem do encarte">
+            <div id="arq-preview" class="arq-preview" hidden></div>
+            <details class="chips-wrap" style="margin-top:.9rem" open>
+              <summary>Prompt para o chat</summary>
+              <textarea id="prompt-txt-importar" rows="8" readonly style="margin-top:.6rem"></textarea>
+              <div class="acoes"><button type="button" class="btn-sec" id="btn-copiar-importar">Copiar prompt</button></div>
+            </details>
+          </div>
+
+          <div class="passo-extrato auto-extracao">
+            <h3>1b. Ou extrair automaticamente aqui, com o Gemini</h3>
+            <p class="muted">Usa o mesmo arquivo selecionado acima. Chama a API do Gemini direto do navegador — nenhum dado passa pelo Claude nem por este domínio. <strong>Só funciona se você baixar este arquivo e abri-lo direto no seu computador (ou hospedá-lo você mesmo)</strong>: a prévia aqui no claude.ai bloqueia chamadas a APIs externas por segurança.</p>
+            <label class="campo"><span>Chave de API do Gemini</span>
+              <input type="password" id="gemini-key" placeholder="AIza…" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="check"><input type="checkbox" id="gemini-mostrar-chave"> Mostrar chave</label>
+            <div class="duas-col">
+              <label class="campo"><span>Modelo</span><input type="text" id="gemini-modelo" value="gemini-3.8-flash" autocomplete="off"></label>
+              <label class="campo"><span>Supermercado (se não aparecer no encarte)</span><input type="text" id="gemini-supermercado" placeholder="opcional" autocomplete="off"></label>
+            </div>
+            <p class="nota">A chave fica salva só neste navegador (armazenamento local), nunca dentro deste arquivo. Camada gratuita: só algumas páginas por minuto — o processo pausa sozinho entre páginas. A Google muda o nome e os limites do modelo gratuito com frequência; se der erro de modelo indisponível ou de limite diário, troque aqui por "gemini-3.5-flash-lite" ou "gemini-3.1-flash-lite" (mais permissivos) ou pelo nome que o próprio erro recomendar.</p>
+            <div class="acoes">
+              <button type="button" class="btn" id="btn-extrair-auto">Extrair automaticamente com Gemini</button>
+            </div>
+            <div class="barra" id="auto-barra" hidden><span id="auto-barra-fill" style="width:0%"></span></div>
+            <p class="nota" id="auto-status" aria-live="polite"></p>
+          </div>
+
+          <h3>2. Colar o JSON extraído</h3>
+          <p class="muted">Cole aqui o JSON que o Claude devolveu (contrato v1), ou carregue um arquivo .json. Ofertas com erro são recusadas e listadas; as válidas entram.</p>
+          <textarea id="json-in" rows="16" spellcheck="false" placeholder='{ "versao": "1", "supermercado": "…", "ofertas": [ … ] }'></textarea>
+          <div class="acoes">
+            <input type="file" id="arquivo" accept=".json,application/json" aria-label="Carregar arquivo JSON">
+          </div>
+          <fieldset class="modo">
+            <legend>Ao importar</legend>
+            <label class="check"><input type="radio" name="modo" value="adicionar" checked> Adicionar às ofertas existentes</label>
+            <label class="check"><input type="radio" name="modo" value="substituir"> Substituir tudo</label>
+          </fieldset>
+          <div class="acoes">
+            <button type="button" class="btn" id="btn-importar">Validar e importar</button>
+            <button type="button" class="btn-sec" id="btn-exemplo">Carregar exemplo (3 encartes)</button>
+            <button type="button" class="btn-sec" id="btn-exportar">Mostrar JSON atual</button>
+            <button type="button" class="btn-sec perigo" id="btn-limpar">Apagar todas as ofertas</button>
+          </div>
+        </div>
+        <div id="relatorio" class="rel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="painel-contrato" data-painel="contrato" hidden>
+      <h2>Contrato de dados (v1)</h2>
+      <p>Qualquer extrator (este chat, uma IA de visão paga ou gratuita, um OCR) só precisa entregar este JSON. O app calcula o preço por kg/L, compara e mostra. Trocar o extrator no futuro não muda mais nada.</p>
+      <h3 style="margin-top:1.2rem">Como extrair um encarte hoje (manual, no chat)</h3>
+      <ol class="passos">
+        <li>Copie o prompt abaixo.</li>
+        <li>No chat do Claude, anexe as páginas de <strong>um</strong> encarte e cole o prompt.</li>
+        <li>Copie o JSON que voltar e cole na aba Importar.</li>
+        <li>Na aba Ofertas, aceite as sugestões de casamento ou corrija o “Grupo” dos produtos que não casaram. O app lembra suas escolhas nos próximos encartes.</li>
+      </ol>
+      <textarea id="prompt-txt" rows="14" readonly></textarea>
+      <div class="acoes"><button type="button" class="btn" id="btn-copiar">Copiar prompt</button></div>
+      <h3 style="margin-top:1.5rem">Campos</h3>
+      <div class="tabela-wrap"><table style="min-width:44rem">
+        <thead><tr><th>Campo</th><th>Onde</th><th>Obrigatório</th><th>O que é</th></tr></thead>
+        <tbody id="corpo-campos"></tbody>
+      </table></div>
+      <h3 style="margin-top:1.5rem">Exemplo</h3>
+      <pre id="exemplo-json"></pre>
+    </section>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function () {
+'use strict';
+
+// <LOGIC>
+const UN_MAP = {
+  g: 'g', gr: 'g', grama: 'g', gramas: 'g',
+  kg: 'kg', quilo: 'kg', quilos: 'kg', kilo: 'kg',
+  ml: 'ml', mililitro: 'ml', mililitros: 'ml',
+  l: 'l', lt: 'l', litro: 'l', litros: 'l',
+  un: 'un', und: 'un', unid: 'un', unidade: 'un', unidades: 'un', cada: 'un', pc: 'un', peca: 'un'
+};
+
+function semAcento(s) {
+  return String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+function normalizarUnidade(u) {
+  const k = semAcento(u).replace(/\./g, '');
+  return Object.prototype.hasOwnProperty.call(UN_MAP, k) ? UN_MAP[k] : null;
+}
+function vazio(v) { return v === null || v === undefined || v === ''; }
+function parseNumero(v) {
+  if (typeof v === 'number') return isFinite(v) ? v : NaN;
+  if (typeof v !== 'string') return NaN;
+  let s = v.replace(/R\$/gi, '').replace(/\s/g, '');
+  if (!s) return NaN;
+  if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+  return /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : NaN;
+}
+// null = vazio; undefined = inválida; string ISO = ok
+function parseData(v) {
+  if (vazio(v)) return null;
+  const s = String(v).trim();
+  let m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  let y, mo, d;
+  if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+  else {
+    m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    if (!m) return undefined;
+    d = +m[1]; mo = +m[2]; y = +m[3];
+  }
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return undefined;
+  return y + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+}
+function precoBase(preco, qtd, un) {
+  switch (un) {
+    case 'g':  return { valor: preco / (qtd / 1000), base: 'kg' };
+    case 'kg': return { valor: preco / qtd, base: 'kg' };
+    case 'ml': return { valor: preco / (qtd / 1000), base: 'L' };
+    case 'l':  return { valor: preco / qtd, base: 'L' };
+    default:   return { valor: preco / qtd, base: 'un' };
+  }
+}
+function precoEfetivo(o, tenho) {
+  if (tenho[o.supermercado] && o.preco_fidelidade != null) return { preco: o.preco_fidelidade, via: 'fid' };
+  if (o.preco_normal != null) return { preco: o.preco_normal, via: 'normal' };
+  return null;
+}
+let seq = 0;
+function novoId() { seq += 1; return 'o' + Date.now().toString(36) + seq.toString(36) + Math.random().toString(36).slice(2, 6); }
+function texto(v) { return vazio(v) ? null : String(v).trim(); }
+
+function lerBool(v, padrao) {
+  if (typeof v === 'boolean') return v;
+  if (typeof v === 'string') {
+    const s = semAcento(v);
+    if (s === 'true' || s === 'sim' || s === '1') return true;
+    if (s === 'false' || s === 'nao' || s === '0') return false;
+  }
+  return padrao;
+}
+function inferirFracionavel(o) {
+  const t = semAcento((o.texto_original || '') + ' ' + (o.produto || ''));
+  return /cada 100 ?g|granel|\(kg\)|\bpor kg\b|\bo kg\b/.test(t);
+}
+function ehFracionavel(o) { return typeof o.fracionavel === 'boolean' ? o.fracionavel : inferirFracionavel(o); }
+
+function chaveOferta(o) {
+  return [o.supermercado, o.pagina, o.texto_original, o.validade_de].join('|');
+}
+
+function validarPacotes(entrada) {
+  const res = { ofertas: [], erros: [], avisos: [], naoLidas: [], rejeitadas: 0 };
+  const pacotes = Array.isArray(entrada) ? entrada : [entrada];
+  pacotes.forEach(function (p, pi) {
+    const pref = pacotes.length > 1 ? 'pacote[' + pi + ']' : 'pacote';
+    if (!p || typeof p !== 'object' || Array.isArray(p)) { res.erros.push(pref + ': deve ser um objeto JSON.'); return; }
+    if (!vazio(p.versao) && String(p.versao) !== '1') res.avisos.push(pref + '.versao: esperado "1", recebido "' + p.versao + '".');
+    if (!Array.isArray(p.ofertas)) { res.erros.push(pref + '.ofertas: deve ser uma lista.'); return; }
+    if (!vazio(p.observacao)) res.avisos.push((p.supermercado || pref) + ': ' + p.observacao);
+    (Array.isArray(p.nao_lidas) ? p.nao_lidas : []).forEach(function (t) { res.naoLidas.push((p.supermercado || '?') + ': ' + t); });
+    const topo = { supermercado: p.supermercado, programa: p.programa, validade_de: p.validade_de, validade_ate: p.validade_ate, escopo: p.escopo };
+    let semGenerico = 0, semValidade = 0;
+    p.ofertas.forEach(function (raw, i) {
+      const loc = pref + '.ofertas[' + i + ']';
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) { res.erros.push(loc + ': deve ser um objeto.'); res.rejeitadas++; return; }
+      const nome = texto(raw.produto) || texto(raw.texto_original) || '(sem nome)';
+      const loc2 = loc + ' (' + nome + ')';
+      const pick = function (k) { return vazio(raw[k]) ? topo[k] : raw[k]; };
+      const erros = [];
+      const supermercado = texto(pick('supermercado'));
+      if (!supermercado) erros.push('supermercado: obrigatório (no topo do JSON ou na oferta).');
+      if (!texto(raw.produto)) erros.push('produto: obrigatório.');
+      const qtd = parseNumero(raw.quantidade);
+      if (!(qtd > 0)) erros.push('quantidade: deve ser um número maior que zero (recebido: ' + JSON.stringify(raw.quantidade) + ').');
+      const un = normalizarUnidade(raw.unidade);
+      if (!un) erros.push('unidade: use g, kg, ml, l ou un (recebido: ' + JSON.stringify(raw.unidade) + ').');
+      let pn = null, pf = null;
+      if (!vazio(raw.preco_normal)) { pn = parseNumero(raw.preco_normal); if (!(pn > 0)) { erros.push('preco_normal: número maior que zero (recebido: ' + JSON.stringify(raw.preco_normal) + ').'); pn = null; } }
+      if (!vazio(raw.preco_fidelidade)) { pf = parseNumero(raw.preco_fidelidade); if (!(pf > 0)) { erros.push('preco_fidelidade: número maior que zero (recebido: ' + JSON.stringify(raw.preco_fidelidade) + ').'); pf = null; } }
+      if (pn === null && pf === null && !erros.some(function (e) { return e.indexOf('preco_') === 0; })) erros.push('preço: informe preco_normal e/ou preco_fidelidade.');
+      const vde = parseData(pick('validade_de')), vate = parseData(pick('validade_ate'));
+      if (vde === undefined) erros.push('validade_de: use AAAA-MM-DD.');
+      if (vate === undefined) erros.push('validade_ate: use AAAA-MM-DD.');
+      if (erros.length) {
+        erros.forEach(function (e) { res.erros.push(loc2 + '.' + e); });
+        res.rejeitadas++;
+        return;
+      }
+      const programa = texto(pick('programa'));
+      if (pn !== null && pf !== null && pf > pn) res.avisos.push(loc2 + ': preço de clube/cartão maior que o normal. Confira.');
+      if (pf !== null && !programa) res.avisos.push(loc2 + ': há preço de clube/cartão, mas falta o campo programa.');
+      if (vazio(raw.produto_generico)) semGenerico++;
+      if (!vde || !vate) semValidade++;
+      const nova = {
+        id: novoId(),
+        supermercado: supermercado,
+        pagina: vazio(raw.pagina) ? null : (Number(raw.pagina) || null),
+        texto_original: texto(raw.texto_original) || texto(raw.produto),
+        produto: texto(raw.produto),
+        marca: texto(raw.marca),
+        produto_generico: texto(raw.produto_generico) || texto(raw.produto),
+        categoria: texto(raw.categoria),
+        quantidade: qtd,
+        unidade: un,
+        preco_normal: pn,
+        preco_fidelidade: pf,
+        programa: programa,
+        condicao: texto(raw.condicao),
+        observacao: texto(raw.observacao),
+        validade_de: vde || null,
+        validade_ate: vate || null,
+        escopo: texto(pick('escopo'))
+      };
+      nova.fracionavel = lerBool(raw.fracionavel, inferirFracionavel(nova));
+      res.ofertas.push(nova);
+    });
+    const nome = p.supermercado || pref;
+    if (semGenerico) res.avisos.push(nome + ': ' + semGenerico + ' oferta(s) sem produto_generico; usei o nome do produto (revise na aba Ofertas).');
+    if (semValidade) res.avisos.push(nome + ': ' + semValidade + ' oferta(s) sem validade completa.');
+  });
+  return res;
+}
+
+function montarGrupos(ofertas, opc) {
+  const q = semAcento(opc.busca || '');
+  const mapa = new Map();
+  ofertas.forEach(function (o) {
+    if (opc.ocultos[o.supermercado]) return;
+    if (opc.ocultarVencidas && o.validade_ate && o.validade_ate < opc.hoje) return;
+    if (q) {
+      const alvo = semAcento([o.produto, o.marca, o.produto_generico, o.texto_original, o.categoria].join(' '));
+      if (alvo.indexOf(q) < 0) return;
+    }
+    const chave = semAcento(o.produto_generico || o.produto);
+    if (!mapa.has(chave)) mapa.set(chave, { nome: o.produto_generico || o.produto, itens: [] });
+    mapa.get(chave).itens.push(o);
+  });
+  let grupos = [];
+  mapa.forEach(function (g) {
+    const linhas = [], indisp = [];
+    g.itens.forEach(function (o) {
+      const ef = precoEfetivo(o, opc.tenho);
+      if (!ef) { indisp.push(o); return; }
+      const b = precoBase(ef.preco, o.quantidade, o.unidade);
+      linhas.push({ o: o, preco: ef.preco, via: ef.via, valor: b.valor, base: b.base });
+    });
+    const cont = {};
+    linhas.forEach(function (l) { cont[l.base] = (cont[l.base] || 0) + 1; });
+    let baseMain = null;
+    ['kg', 'L', 'un'].forEach(function (b) { if (cont[b] && (baseMain === null || cont[b] > cont[baseMain])) baseMain = b; });
+    const principais = linhas.filter(function (l) { return l.base === baseMain; }).sort(function (a, b) { return a.valor - b.valor; });
+    const outros = linhas.filter(function (l) { return l.base !== baseMain; });
+    const mercados = new Set(principais.map(function (l) { return l.o.supermercado; }));
+    const min = principais.length ? principais[0].valor : null;
+    const max = principais.length ? principais[principais.length - 1].valor : null;
+    const comparavel = mercados.size >= 2;
+    grupos.push({
+      nome: g.nome, baseMain: baseMain, principais: principais, outros: outros, indisp: indisp,
+      min: min, max: max, comparavel: comparavel, nMercados: mercados.size,
+      diff: comparavel ? (max - min) / min : -1
+    });
+  });
+  const placar = {};
+  let comparaveis = 0;
+  grupos.forEach(function (g) {
+    if (!g.comparavel) return;
+    comparaveis++;
+    const venc = new Set();
+    g.principais.forEach(function (l) { if (l.valor <= g.min * 1.0001) venc.add(l.o.supermercado); });
+    venc.forEach(function (m) { placar[m] = (placar[m] || 0) + 1; });
+  });
+  if (opc.so2) grupos = grupos.filter(function (g) { return g.comparavel; });
+  grupos = grupos.filter(function (g) { return g.principais.length || g.indisp.length; });
+  if (opc.ordem === 'az') grupos.sort(function (a, b) { return a.nome.localeCompare(b.nome, 'pt-BR'); });
+  else grupos.sort(function (a, b) { return (b.diff - a.diff) || a.nome.localeCompare(b.nome, 'pt-BR'); });
+  return { grupos: grupos, placar: placar, comparaveis: comparaveis };
+}
+
+function limparOferta(o) {
+  const campos = ['pagina', 'texto_original', 'produto', 'marca', 'produto_generico', 'categoria', 'quantidade', 'unidade', 'preco_normal', 'preco_fidelidade', 'fracionavel', 'condicao', 'observacao'];
+  const r = {};
+  campos.forEach(function (k) { if (o[k] !== null && o[k] !== undefined && o[k] !== '') r[k] = o[k]; });
+  return r;
+}
+function exportarPacotes(ofertas) {
+  const grupos = new Map();
+  ofertas.forEach(function (o) {
+    const k = [o.supermercado, o.programa || '', o.validade_de || '', o.validade_ate || '', o.escopo || ''].join('|');
+    if (!grupos.has(k)) grupos.set(k, { versao: '1', supermercado: o.supermercado, programa: o.programa || null, validade_de: o.validade_de || null, validade_ate: o.validade_ate || null, escopo: o.escopo || null, ofertas: [] });
+    grupos.get(k).ofertas.push(limparOferta(o));
+  });
+  return Array.from(grupos.values());
+}
+
+// ---- Lista de compras: cesta mais barata ----
+function paraBase(qtd, un) {
+  switch (un) {
+    case 'g':  return { v: qtd / 1000, base: 'kg' };
+    case 'kg': return { v: qtd, base: 'kg' };
+    case 'ml': return { v: qtd / 1000, base: 'L' };
+    case 'l':  return { v: qtd, base: 'L' };
+    default:   return { v: qtd, base: 'un' };
+  }
+}
+function exibirQuantidade(v, base) {
+  const r = function (x) { return Math.round(x * 1000) / 1000; };
+  if (base === 'kg') return v >= 1 ? { q: r(v), un: 'kg' } : { q: r(v * 1000), un: 'g' };
+  if (base === 'L') return v >= 1 ? { q: r(v), un: 'l' } : { q: r(v * 1000), un: 'ml' };
+  return { q: r(v), un: 'un' };
+}
+function pacoteTipico(ofertas, chave) {
+  const cont = {}, lista = [];
+  ofertas.forEach(function (o) {
+    if (semAcento(o.produto_generico || o.produto) !== chave) return;
+    const pb = paraBase(o.quantidade, o.unidade);
+    lista.push(pb);
+    cont[pb.base] = (cont[pb.base] || 0) + 1;
+  });
+  if (!lista.length) return null;
+  let base = null;
+  ['kg', 'L', 'un'].forEach(function (b) { if (cont[b] && (base === null || cont[b] > cont[base])) base = b; });
+  const freq = {};
+  lista.filter(function (x) { return x.base === base; }).forEach(function (x) { const k = Math.round(x.v * 1e6) / 1e6; freq[k] = (freq[k] || 0) + 1; });
+  let melhor = null;
+  Object.keys(freq).forEach(function (k) { const v = Number(k); if (melhor === null || freq[k] > freq[melhor] || (freq[k] === freq[melhor] && v < melhor)) melhor = v; });
+  return { v: melhor, base: base };
+}
+function melhorNoMercado(ofertas, chave, mercado, precisa, base, opc) {
+  let melhor = null;
+  ofertas.forEach(function (o) {
+    if (o.supermercado !== mercado) return;
+    if (semAcento(o.produto_generico || o.produto) !== chave) return;
+    if (opc.ocultarVencidas && o.validade_ate && o.validade_ate < opc.hoje) return;
+    const ef = precoEfetivo(o, opc.tenho);
+    if (!ef) return;
+    const pb = paraBase(o.quantidade, o.unidade);
+    if (pb.base !== base) return;
+    const frac = ehFracionavel(o);
+    const pacotes = frac ? precisa / pb.v : Math.max(1, Math.ceil(precisa / pb.v - 1e-9));
+    const total = ef.preco * pacotes;
+    const unit = precoBase(ef.preco, o.quantidade, o.unidade).valor;
+    if (!melhor || total < melhor.total - 1e-9 || (Math.abs(total - melhor.total) < 1e-9 && unit < melhor.unit)) {
+      melhor = { o: o, preco: ef.preco, via: ef.via, pacotes: pacotes, total: total, fracionado: frac, unit: unit };
+    }
+  });
+  return melhor;
+}
+function calcularCesta(ofertas, itens, opc) {
+  const mercados = Array.from(new Set(ofertas.map(function (o) { return o.supermercado; }))).filter(function (m) { return !opc.ocultos[m]; }).sort();
+  const linhas = itens.map(function (it) {
+    const chave = semAcento(it.grupo);
+    const pb = paraBase(it.quantidade, normalizarUnidade(it.unidade) || 'un');
+    const porMercado = {};
+    mercados.forEach(function (m) { porMercado[m] = melhorNoMercado(ofertas, chave, m, pb.v, pb.base, opc); });
+    let melhor = null;
+    mercados.forEach(function (m) { const r = porMercado[m]; if (r && (!melhor || r.total < melhor.res.total - 1e-9)) melhor = { m: m, res: r }; });
+    const existeGrupo = ofertas.some(function (o) { return semAcento(o.produto_generico || o.produto) === chave && !opc.ocultos[o.supermercado]; });
+    return { item: it, base: pb.base, porMercado: porMercado, melhor: melhor, existeGrupo: existeGrupo };
+  });
+  const totais = {};
+  mercados.forEach(function (m) {
+    let total = 0;
+    const faltam = [];
+    linhas.forEach(function (l) { const r = l.porMercado[m]; if (r) total += r.total; else faltam.push(l.item.grupo); });
+    totais[m] = { total: total, faltam: faltam, completo: faltam.length === 0 && linhas.length > 0 };
+  });
+  let melhorUnico = null;
+  mercados.forEach(function (m) { if (totais[m].completo && (melhorUnico === null || totais[m].total < totais[melhorUnico].total - 1e-9)) melhorUnico = m; });
+  const porMercadoMix = {}, semOferta = [];
+  let totalMix = 0;
+  linhas.forEach(function (l) {
+    if (!l.melhor) { semOferta.push(l); return; }
+    (porMercadoMix[l.melhor.m] = porMercadoMix[l.melhor.m] || []).push(l);
+    totalMix += l.melhor.res.total;
+  });
+  return { mercados: mercados, linhas: linhas, totais: totais, melhorUnico: melhorUnico, mix: { total: totalMix, porMercado: porMercadoMix, semOferta: semOferta } };
+}
+
+// ---- Casamento de produtos ----
+const STOP = new Set(['de', 'da', 'do', 'das', 'dos', 'com', 'c', 'e', 'em', 'para', 'un', 'cada', 'ou', 'a', 'o']);
+function tokensGrupo(nome) {
+  const t = semAcento(nome).replace(/[^a-z0-9]+/g, ' ').split(' ').filter(Boolean);
+  const out = new Set();
+  t.forEach(function (w) {
+    if (STOP.has(w) || /^\d/.test(w)) return;
+    out.add(w.length > 3 && w.charAt(w.length - 1) === 's' ? w.slice(0, -1) : w);
+  });
+  return out;
+}
+function resumoGrupos(ofertas) {
+  const m = new Map();
+  ofertas.forEach(function (o) {
+    const k = semAcento(o.produto_generico || o.produto);
+    if (!m.has(k)) m.set(k, { chave: k, nome: o.produto_generico || o.produto, mercados: new Set(), bases: new Set(), n: 0 });
+    const g = m.get(k);
+    g.mercados.add(o.supermercado);
+    g.bases.add(precoBase(1, o.quantidade, o.unidade).base);
+    g.n++;
+  });
+  return Array.from(m.values());
+}
+function sugerirJuncoes(ofertas, ignoradas) {
+  const gs = resumoGrupos(ofertas).map(function (g) { g.tokens = tokensGrupo(g.nome); return g; });
+  const vistos = new Set(), res = [];
+  gs.forEach(function (a) {
+    if (a.mercados.size !== 1 || !a.tokens.size) return;
+    let melhor = null;
+    gs.forEach(function (b) {
+      if (b === a || !b.tokens.size) return;
+      if (!Array.from(b.mercados).some(function (m) { return !a.mercados.has(m); })) return;
+      if (!Array.from(a.bases).some(function (x) { return b.bases.has(x); })) return;
+      let inter = 0;
+      a.tokens.forEach(function (t) { if (b.tokens.has(t)) inter++; });
+      if (!inter) return;
+      const score = inter / (a.tokens.size + b.tokens.size - inter);
+      const minTam = Math.min(a.tokens.size, b.tokens.size);
+      if (!((inter === minTam && minTam >= 2) || score >= 0.5)) return;
+      if (!melhor || score > melhor.score) melhor = { b: b, score: score };
+    });
+    if (!melhor) return;
+    const b = melhor.b;
+    const par = [a.chave, b.chave].sort().join('|');
+    if (vistos.has(par) || (ignoradas && ignoradas[par])) return;
+    vistos.add(par);
+    let de = a, para = b;
+    if (a.mercados.size > b.mercados.size || (a.mercados.size === b.mercados.size && (a.n > b.n || (a.n === b.n && a.nome.length < b.nome.length)))) { de = b; para = a; }
+    res.push({ de: de.nome, para: para.nome, mercadosDe: Array.from(de.mercados), mercadosPara: Array.from(para.mercados), score: melhor.score, par: par });
+  });
+  return res.sort(function (x, y) { return y.score - x.score; });
+}
+function chaveProduto(o) { return semAcento(o.supermercado) + '|' + semAcento(o.produto); }
+function aplicarRegras(o, regras) {
+  let g = regras.produto[chaveProduto(o)] || o.produto_generico || o.produto;
+  for (let i = 0; i < 5; i++) {
+    const nx = regras.generico[semAcento(g)];
+    if (!nx || semAcento(nx) === semAcento(g)) break;
+    g = nx;
+  }
+  o.produto_generico = g;
+  return o;
+}
+function juntarGrupos(ofertas, de, para, regras) {
+  const kd = semAcento(de), kp = semAcento(para), destino = String(para).trim();
+  if (!kd || !kp || kd === kp) return 0;
+  let n = 0;
+  ofertas.forEach(function (o) {
+    if (semAcento(o.produto_generico || o.produto) === kd) {
+      o.produto_generico = destino;
+      regras.produto[chaveProduto(o)] = destino;
+      n++;
+    }
+  });
+  if (n) regras.generico[kd] = destino;
+  return n;
+}
+function registrarGrupoOferta(o, novo, regras) {
+  const k = chaveProduto(o);
+  if (semAcento(novo) === semAcento(o.produto)) delete regras.produto[k]; else regras.produto[k] = novo;
+}
+
+// ---- Dados de exemplo (3 encartes reais, transcritos à mão) ----
+function O(pagina, produto, marca, generico, categoria, quantidade, unidade, normal, fid, condicao, obs) {
+  return { pagina: pagina, texto_original: produto, produto: produto, marca: marca, produto_generico: generico, categoria: categoria, quantidade: quantidade, unidade: unidade, preco_normal: normal, preco_fidelidade: fid === undefined ? null : fid, condicao: condicao || null, observacao: obs || null };
+}
+function P(sm, prog, de, ate, esc, obs, ofertas) {
+  return { versao: '1', supermercado: sm, programa: prog, validade_de: de, validade_ate: ate, escopo: esc, observacao: obs, ofertas: ofertas };
+}
+const SEED = [
+  P("Mialich", "Clube Mialich", "2026-08-27", "2026-08-30", "Somente loja de Jaboticabal (quinta a domingo)", null, [
+    O(1, "Arroz Panela Velha Tipo 1 5kg", "Panela Velha", "Arroz tipo 1", "Mercearia", 5, "kg", 18.99, 16.99),
+    O(1, "Arroz Marcon Tipo 1 5kg", "Marcon", "Arroz tipo 1", "Mercearia", 5, "kg", 17.99, 15.99),
+    O(1, "Feijão Carioca Salute 1kg", "Salute", "Feijão carioca", "Mercearia", 1, "kg", 7.89, 6.79),
+    O(1, "Óleo de Soja Vitaliv Pet 900ml", "Vitaliv", "Óleo de soja", "Mercearia", 900, "ml", 7.39, 6.49),
+    O(1, "Açúcar Cristal Colombo 5kg", "Colombo", "Açúcar cristal", "Mercearia", 5, "kg", 13.99, 11.99),
+    O(1, "Café Utam 500g", "Utam", "Café", "Mercearia", 500, "g", 24.99, 21.99),
+    O(1, "Molho de Tomate Tradicional Quero Sachê 240g", "Quero", "Molho de tomate sachê", "Mercearia", 240, "g", 1.89, 1.49),
+    O(1, "Macarrão Semolado Basilar 400g", "Basilar", "Macarrão semolado", "Mercearia", 400, "g", 3.29, 2.59),
+    O(1, "Maionese Hellmann's Tradicional 500g", "Hellmann's", "Maionese", "Mercearia", 500, "g", 9.99, 6.99),
+    O(1, "Batata Palito Mais Batata Bem Brasil 1,5kg", "Bem Brasil", "Batata palito congelada", "Congelados", 1.5, "kg", 19.99, 15.99),
+    O(1, "Bisteca Suína Congelada (kg)", null, "Bisteca suína congelada", "Açougue", 1, "kg", 19.99, 15.99),
+    O(1, "Linguiça Toscana Sadia (kg)", "Sadia", "Linguiça toscana", "Açougue", 1, "kg", 19.99, 16.99),
+    O(1, "Salsicha Hot Dog Sadia (kg)", "Sadia", "Salsicha hot dog", "Açougue", 1, "kg", 11.99, 8.99),
+    O(1, "Sobrecoxa Seara Congelada Bandeja 1kg", "Seara", "Sobrecoxa de frango", "Açougue", 1, "kg", 14.99, 11.99),
+    O(1, "Papel Higiênico Familiar Folha Dupla 30m c/12", "Familiar", "Papel higiênico folha dupla (12 rolos)", "Limpeza", 12, "un", 19.99, 16.99),
+    O(1, "Sabonete Dove Original 90g", "Dove", "Sabonete", "Perfumaria", 90, "g", 4.99, null, "Leve 3 por R$ 10,00 (R$ 3,33 cada); limite de 3 combos por CPF"),
+    O(2, "Café Caboclo 500g", "Caboclo", "Café", "Mercearia", 500, "g", 26.99, 24.99),
+    O(2, "Açúcar Refinado União 1kg", "União", "Açúcar refinado", "Mercearia", 1, "kg", 3.99, 3.49),
+    O(2, "Ketchup Hellmann's Tradicional Squeeze 380g", "Hellmann's", "Ketchup", "Mercearia", 380, "g", 14.89, 12.99),
+    O(2, "Cápsulas Dolce Gusto c/10", "Dolce Gusto", "Cápsula de café (10 un)", "Mercearia", 10, "un", 24.89, 16.99),
+    O(2, "Chocolate em Barra Nestlé 80g", "Nestlé", "Chocolate em barra Nestlé", "Mercearia", 80, "g", 9.99, 7.99, "Exceto integral"),
+    O(2, "Azeite de Oliva Extra Virgem Gallo 500ml", "Gallo", "Azeite extra virgem", "Mercearia", 500, "ml", 34.99, 29.99),
+    O(2, "Leite Condensado Piracanjuba Semidesnatado Tp 395g", "Piracanjuba", "Leite condensado", "Mercearia", 395, "g", 6.99, 5.79),
+    O(2, "Margarina Qually Tradicional 500g", "Qually", "Margarina", "Açougue e frios", 500, "g", 8.99, 6.99),
+    O(2, "Manteiga Piracanjuba Pote 200g", "Piracanjuba", "Manteiga", "Açougue e frios", 200, "g", 9.99, 7.99),
+    O(2, "Lasanha Seara Bolonhesa 600g", "Seara", "Lasanha congelada", "Açougue e frios", 600, "g", 16.99, 13.99),
+    O(2, "Mortadela Defumada Seara (cada 100g)", "Seara", "Mortadela defumada", "Açougue e frios", 100, "g", 2.39, 1.79),
+    O(2, "Queijo Mussarela Santana Peça/Pedaço (cada 100g)", "Santana", "Queijo mussarela (peça/pedaço)", "Açougue e frios", 100, "g", 4.69, 3.99),
+    O(2, "Linguiça Toscana Churrasco Seara (kg)", "Seara", "Linguiça toscana", "Açougue e frios", 1, "kg", 19.99, 15.99),
+    O(3, "Pão de Queijo (cada 100g)", null, "Pão de queijo", "Padaria", 100, "g", 3.99, 3.49, "Limite de 3 quilos por CPF"),
+    O(3, "Cerveja Amstel Lt 350ml", "Amstel", "Cerveja lata 350ml", "Bebidas", 350, "ml", 3.49, 2.99),
+    O(3, "Cerveja Petra Puro Malte Lt 350ml", "Petra", "Cerveja lata 350ml", "Bebidas", 350, "ml", 2.99, 2.89),
+    O(3, "Cerveja Eisenbahn Lt 350ml", "Eisenbahn", "Cerveja lata 350ml", "Bebidas", 350, "ml", 4.49, 3.89)
+  ]),
+  P("Savegnago", "Cartão Savegnago (Save Ganhe)", "2026-08-27", "2026-08-29", "Jaboticabal. Box superior da página 1, válido até sábado 29/08", null, [
+    O(1, "Arroz tipo 1 Serrazul 5kg", "Serrazul", "Arroz tipo 1", "Mercearia", 5, "kg", 15.90, 14.90, "Limite de 6 unid. por cliente/compra"),
+    O(1, "Feijão carioca Vasconcelos Nobre 1kg", "Vasconcelos", "Feijão carioca", "Mercearia", 1, "kg", 7.35),
+    O(1, "Açúcar cristal União Cristalçúcar 5kg", "União", "Açúcar cristal", "Mercearia", 5, "kg", 12.90, null, "Limite de 6 unid. por cliente/compra"),
+    O(1, "Café Caboclo 500g", "Caboclo", "Café", "Mercearia", 500, "g", 21.90, 19.90),
+    O(1, "Óleo de soja Soya 900ml", "Soya", "Óleo de soja", "Mercearia", 900, "ml", 6.59, null, "Limite de 20 unid. por cliente/compra"),
+    O(1, "Azeite português extra virgem Oliveira da Serra 500ml", "Oliveira da Serra", "Azeite extra virgem", "Mercearia", 500, "ml", 29.90, 27.90),
+    O(1, "Molho de tomate Salsaretti tradicional sachê 300g", "Salsaretti", "Molho de tomate sachê", "Mercearia", 300, "g", 1.59),
+    O(1, "Maionese Hellmann's Leve 600g Pague 500g", "Hellmann's", "Maionese", "Mercearia", 600, "g", 9.90, null, null, "Embalagem “Leve 600g, pague 500g”: confirmar se o preço é da embalagem de 600g."),
+    O(1, "Leite condensado Moça TP semidesnatado 395g", "Moça", "Leite condensado", "Mercearia", 395, "g", 6.95),
+    O(1, "Queijo muçarela Di Fratelli peça ou pedaço (kg)", "Di Fratelli", "Queijo mussarela (peça/pedaço)", "Frios", 1, "kg", 32.90, null, "Limite de 2 peças por cliente/compra"),
+    O(1, "Bisteca suína congelada ou resfriada granel (kg)", null, "Bisteca suína congelada", "Açougue", 1, "kg", 14.70, 12.90)
+  ]),
+  P("Savegnago", "Cartão Savegnago (Save Ganhe)", "2026-08-27", "2026-08-30", "Jaboticabal", null, [
+    O(1, "Linguiça toscana Aurora granel (kg)", "Aurora", "Linguiça toscana", "Açougue", 1, "kg", 16.90),
+    O(1, "Presunto cozido Seara (cada 100g)", "Seara", "Presunto", "Frios", 100, "g", 2.49),
+    O(1, "Margarina Claybom 500g", "Claybom", "Margarina", "Frios", 500, "g", 4.69, 3.99),
+    O(1, "Macarrão semolado Galo 500g", "Galo", "Macarrão semolado", "Mercearia", 500, "g", 3.29),
+    O(1, "Molho de tomate Pomarola tradicional sachê 300g", "Pomarola", "Molho de tomate sachê", "Mercearia", 300, "g", 2.79, 2.59),
+    O(1, "Papel higiênico folha dupla Cameratta 30m com 12 rolos", "Cameratta", "Papel higiênico folha dupla (12 rolos)", "Limpeza", 12, "un", 16.90, 14.90),
+    O(2, "Mortadela defumada Seara (cada 100g)", "Seara", "Mortadela defumada", "Frios", 100, "g", 1.89),
+    O(2, "Sobrecoxa de frango Sadia congelada bandeja 1kg", "Sadia", "Sobrecoxa de frango", "Carnes", 1, "kg", 12.90, 11.90),
+    O(2, "Lasanha Sadia 600g", "Sadia", "Lasanha congelada", "Congelados", 600, "g", 14.90),
+    O(2, "Manteiga Italac de primeira qualidade 200g", "Italac", "Manteiga", "Laticínios", 200, "g", 9.90),
+    O(2, "Batata congelada McCain + Fininhas 1,05kg", "McCain", "Batata palito congelada", "Congelados", 1.05, "kg", 18.90),
+    O(2, "Salsicha hot dog Perdigão granel (kg)", "Perdigão", "Salsicha hot dog", "Carnes", 1, "kg", 9.90, 8.90),
+    O(2, "Pão de queijo assado (cada 100g)", null, "Pão de queijo", "Padaria", 100, "g", 3.99),
+    O(2, "Sonho de doce de leite ou creme (cada 100g)", null, "Sonho", "Padaria", 100, "g", 2.79, 2.65),
+    O(3, "Ketchup Hellmann's squeeze 380g", "Hellmann's", "Ketchup", "Mercearia", 380, "g", 9.90),
+    O(3, "Açúcar refinado União 1kg", "União", "Açúcar refinado", "Mercearia", 1, "kg", 3.25),
+    O(3, "Arroz tipo 1 Camil tradicional ou parboilizado 5kg", "Camil", "Arroz tipo 1", "Mercearia", 5, "kg", 20.90),
+    O(3, "Arroz tipo 1 Empório São João 5kg", "Empório São João", "Arroz tipo 1", "Mercearia", 5, "kg", 23.90, 22.90),
+    O(3, "Arroz tipo 1 Vasconcelos 1kg", "Vasconcelos", "Arroz tipo 1", "Mercearia", 1, "kg", 4.35),
+    O(3, "Azeite português extra virgem Vila Flor 500ml", "Vila Flor", "Azeite extra virgem", "Mercearia", 500, "ml", 24.90),
+    O(3, "Chocolate Nestlé tablete 80g ou 90g", "Nestlé", "Chocolate em barra Nestlé", "Mercearia", 80, "g", 7.99, 6.99, null, "Embalagem de 80g ou 90g com preço único no encarte."),
+    O(3, "Cápsula Dolce Gusto com 10 unidades", "Dolce Gusto", "Cápsula de café (10 un)", "Mercearia", 10, "un", 21.90, null, "Levando 3 unidades, cada uma sai por R$ 17,90"),
+    O(3, "Cerveja Amstel sleek lata 350ml", "Amstel", "Cerveja lata 350ml", "Bebidas", 350, "ml", 3.39),
+    O(3, "Cerveja Petra Puro Malte lata 350ml", "Petra", "Cerveja lata 350ml", "Bebidas", 350, "ml", 2.89, null, "Levando 12 unidades, cada uma sai por R$ 2,69"),
+    O(3, "Cerveja Eisenbahn Pilsen ou Unfilter lata 350ml", "Eisenbahn", "Cerveja lata 350ml", "Bebidas", 350, "ml", 3.59)
+  ]),
+  P("Elzio", "Clube Elzio", "2026-08-28", "2026-08-29", "Ou enquanto durarem os estoques", "O ano não aparece impresso no encarte; assumi 2026. O arquivo traz só Padaria e Frios & Laticínios.", [
+    O(1, "Sonho (cada 100g)", null, "Sonho", "Padaria", 100, "g", 5.79),
+    O(1, "Pão de Milho (cada 100g)", null, "Pão de milho", "Padaria", 100, "g", 3.79),
+    O(1, "Bolo de Churros (cada 100g)", null, "Bolo de churros", "Padaria", 100, "g", 3.49),
+    O(1, "Bolo de Pamonha (cada 100g)", null, "Bolo de pamonha", "Padaria", 100, "g", 3.49),
+    O(1, "Mousse de Maracujá (cada 100g)", null, "Mousse de maracujá", "Padaria", 100, "g", 3.59),
+    O(1, "Mousse de Limão (cada 100g)", null, "Mousse de limão", "Padaria", 100, "g", 3.59),
+    O(1, "Queijo Gorgonzola Nazza Fatia (cada 100g)", "Nazza", "Queijo gorgonzola", "Frios e laticínios", 100, "g", 8.50),
+    O(1, "Batata Palito UAI 2kg", "UAI", "Batata palito congelada", "Frios e laticínios", 2, "kg", null, 18.99, null, "Só aparece o preço do Clube Elzio."),
+    O(1, "Presunto Perdigão fatiado ou peça (cada 100g)", "Perdigão", "Presunto", "Frios e laticínios", 100, "g", 2.69),
+    O(1, "Creme Quark Batavo NUV 100g", "Batavo", "Creme quark", "Frios e laticínios", 100, "g", 2.59),
+    O(1, "Iogurte Vigor Grego 90g", "Vigor", "Iogurte grego", "Frios e laticínios", 90, "g", 3.69),
+    O(1, "Bebida Láctea Batavo 510g", "Batavo", "Bebida láctea", "Frios e laticínios", 510, "g", null, 4.99, null, "Só aparece o preço do Clube Elzio.")
+  ])
+];
+// </LOGIC>
+
+// ---------- Estado ----------
+const KEY = 'comparativo-ofertas-v1';
+const state = {
+  ofertas: [],
+  regras: { produto: {}, generico: {} },
+  ignoradas: {},
+  lista: [],
+  ui: { aba: 'comparar', busca: '', ocultos: {}, tenho: {}, so2: true, ocultarVencidas: false, ordem: 'diferenca', tema: 'auto' }
+};
+function salvar() {
+  try { localStorage.setItem(KEY, JSON.stringify({ ofertas: state.ofertas, ui: state.ui, regras: state.regras, ignoradas: state.ignoradas, lista: state.lista })); } catch (e) { /* sem armazenamento: segue em memória */ }
+}
+function carregar() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (d && Array.isArray(d.ofertas)) {
+        state.ofertas = d.ofertas;
+        state.ui = Object.assign(state.ui, d.ui || {});
+        if (d.regras && d.regras.produto && d.regras.generico) state.regras = d.regras;
+        if (d.ignoradas) state.ignoradas = d.ignoradas;
+        if (Array.isArray(d.lista)) state.lista = d.lista;
+        return true;
+      }
+    }
+  } catch (e) { /* ignora */ }
+  return false;
+}
+
+// ---------- Utilidades de tela ----------
+const $ = function (s) { return document.querySelector(s); };
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+}
+const BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+function brl(v) { return BRL.format(v); }
+function fmtQtd(q) { return String(Math.round(q * 1000) / 1000).replace('.', ','); }
+function fmtUn(u) { return u === 'l' ? 'L' : u; }
+function fmtData(iso) { return iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : '?'; }
+function hojeISO() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+const CORES = { Mialich: 'var(--c-mialich)', Savegnago: 'var(--c-savegnago)', Elzio: 'var(--c-elzio)' };
+const EXTRA = ['var(--c-x1)', 'var(--c-x2)', 'var(--c-x3)'];
+function corMercado(m) {
+  if (CORES[m]) return CORES[m];
+  let h = 0;
+  for (let i = 0; i < m.length; i++) h = (h * 31 + m.charCodeAt(i)) >>> 0;
+  return EXTRA[h % EXTRA.length];
+}
+function dot(m) { return '<i class="dot" style="background:' + corMercado(m) + '"></i>'; }
+function mercados() { return Array.from(new Set(state.ofertas.map(function (o) { return o.supermercado; }))).sort(); }
+function programaDe(m) {
+  const o = state.ofertas.find(function (x) { return x.supermercado === m && x.programa; });
+  return o ? o.programa : null;
+}
+function mapaTenho() {
+  const t = {};
+  mercados().forEach(function (m) { t[m] = state.ui.tenho[m] !== false; });
+  return t;
+}
+function opcoes() {
+  return { busca: state.ui.busca, ocultos: state.ui.ocultos, tenho: mapaTenho(), so2: state.ui.so2, ocultarVencidas: state.ui.ocultarVencidas, ordem: state.ui.ordem, hoje: hojeISO() };
+}
+
+// ---------- Renderização: Comparar ----------
+function textoPago(l) {
+  const o = l.o, prog = esc(o.programa || 'clube/cartão');
+  if (l.via === 'fid') {
+    return '<b>' + brl(l.preco) + '</b> com ' + prog + (o.preco_normal != null ? ' <s>' + brl(o.preco_normal) + '</s>' : ' (preço só para membros)');
+  }
+  return '<b>' + brl(l.preco) + '</b>' + (o.preco_fidelidade != null ? ' <span>(' + brl(o.preco_fidelidade) + ' com ' + prog + ')</span>' : '');
+}
+function htmlLinha(l, g) {
+  const o = l.o;
+  const melhor = g.comparavel && l.valor <= g.min * 1.0001;
+  const larg = g.max ? Math.max(6, Math.round(l.valor / g.max * 100)) : 100;
+  const delta = g.comparavel && !melhor ? '+' + Math.round((l.valor / g.min - 1) * 100) + '% vs. o mais barato' : '';
+  const venc = o.validade_ate && o.validade_ate < hojeISO();
+  const tags = (o.condicao ? '<span class="tag">' + esc(o.condicao) + '</span>' : '') + (venc ? '<span class="tag venc">vencida em ' + fmtData(o.validade_ate) + '</span>' : '');
+  const val = (o.validade_de || o.validade_ate) ? 'válida de ' + fmtData(o.validade_de) + ' a ' + fmtData(o.validade_ate) : '';
+  const extra = [val, o.escopo].filter(Boolean).join('. ');
+  return '<div class="linha' + (melhor ? ' melhor' : '') + '">' +
+    '<div class="mercado">' + dot(o.supermercado) + '<span>' + esc(o.supermercado) + '</span></div>' +
+    '<div class="info">' +
+      '<div class="nome">' + esc(o.produto) + (melhor ? '<span class="pill">mais barato</span>' : '') + '</div>' +
+      '<div class="det">' + textoPago(l) + '. Embalagem: ' + fmtQtd(o.quantidade) + ' ' + fmtUn(o.unidade) + '</div>' +
+      '<div class="barra"><span style="width:' + larg + '%"></span></div>' +
+      (tags ? '<div>' + tags + '</div>' : '') +
+      (o.observacao ? '<div class="nota">' + esc(o.observacao) + '</div>' : '') +
+      (extra ? '<div class="nota">' + esc(extra) + '</div>' : '') +
+    '</div>' +
+    '<div class="valor"><b>' + brl(l.valor) + '</b><span>/' + l.base + '</span>' + (delta ? '<em>' + delta + '</em>' : '') + '</div>' +
+  '</div>';
+}
+function htmlGrupo(g) {
+  const nOf = g.principais.length;
+  let meta = nOf + (nOf === 1 ? ' oferta' : ' ofertas') + ' em ' + g.nMercados + (g.nMercados === 1 ? ' mercado' : ' mercados');
+  if (g.comparavel) meta += '. O mais caro custa ' + Math.round(g.diff * 100) + '% a mais que o mais barato';
+  const ind = g.indisp.length
+    ? '<p class="nota">Sem preço normal (só para membros do clube/cartão): ' + g.indisp.map(function (o) { return esc(o.produto) + ' (' + esc(o.supermercado) + ')'; }).join('; ') + '. Marque “Tenho…” para incluir.</p>'
+    : '';
+  const outros = g.outros.length
+    ? '<details class="outros"><summary>' + g.outros.length + ' oferta(s) em outra unidade de medida, não comparáveis</summary><div class="linhas">' +
+      g.outros.map(function (l) { return htmlLinha(l, { comparavel: false, min: null, max: null }); }).join('') + '</div></details>'
+    : '';
+  return '<article class="grupo"><header><h3>' + esc(g.nome) + '</h3><p class="muted">' + meta + '. Preços por ' + (g.baseMain === 'un' ? 'unidade' : g.baseMain) + '.</p></header>' +
+    '<div class="linhas">' + g.principais.map(function (l) { return htmlLinha(l, g); }).join('') + '</div>' + outros + ind + '</article>';
+}
+function renderFiltros() {
+  const ms = mercados();
+  $('#filtro-mercados').innerHTML = '<legend>Mercados</legend>' + (ms.length ? ms.map(function (m) {
+    const prog = programaDe(m);
+    return '<div class="mfiltro"><div class="mnome">' + dot(m) + esc(m) + '</div>' +
+      '<label class="check"><input type="checkbox" data-mostrar="' + esc(m) + '"' + (state.ui.ocultos[m] ? '' : ' checked') + '> Mostrar ofertas</label>' +
+      (prog ? '<label class="check"><input type="checkbox" data-tenho="' + esc(m) + '"' + (state.ui.tenho[m] === false ? '' : ' checked') + '> Tenho ' + esc(prog) + '</label>' : '') +
+      '</div>';
+  }).join('') : '<p class="nota">Nenhum mercado carregado.</p>');
+  $('#so2').checked = !!state.ui.so2;
+  $('#ocultar-vencidas').checked = !!state.ui.ocultarVencidas;
+  $('#ordem').value = state.ui.ordem;
+  $('#busca').value = state.ui.busca;
+}
+function renderComparar() {
+  const hoje = hojeISO();
+  const total = state.ofertas.length;
+  const venc = state.ofertas.filter(function (o) { return o.validade_ate && o.validade_ate < hoje; }).length;
+  $('#aviso-vencidas').innerHTML = (venc && !state.ui.ocultarVencidas)
+    ? '<div class="aviso">' + venc + ' de ' + total + ' ofertas já passaram da validade (hoje é ' + hoje.slice(8, 10) + '/' + hoje.slice(5, 7) + '/' + hoje.slice(0, 4) + '). Mantidas aqui só para testar o app.</div>'
+    : '';
+  if (!total) {
+    $('#grupos').innerHTML = '<div class="vazio"><h2>Nenhuma oferta carregada</h2><p class="muted">Importe um JSON na aba Importar ou carregue o exemplo com 3 encartes.</p><button type="button" class="btn" data-acao="exemplo">Carregar exemplo</button></div>';
+    $('#placar').innerHTML = '';
+    return;
+  }
+  const r = montarGrupos(state.ofertas, opcoes());
+  $('#grupos').innerHTML = r.grupos.length
+    ? r.grupos.map(htmlGrupo).join('')
+    : '<div class="vazio"><p>Nenhum produto encontrado com esses filtros.' + (state.ui.so2 ? ' Desmarque “Só produtos em 2 ou mais mercados” para ver itens vendidos em um mercado só.' : '') + '</p></div>';
+  const ms = Object.keys(r.placar).sort(function (a, b) { return r.placar[b] - r.placar[a]; });
+  $('#placar').innerHTML = r.comparaveis
+    ? '<h3>Quem está mais barato</h3><p class="nota">Em quantos dos ' + r.comparaveis + ' produtos comparáveis cada mercado tem o menor preço por kg/L/un:</p>' +
+      ms.map(function (m) { return '<div class="pl"><span>' + dot(m) + ' ' + esc(m) + '</span><div class="barra"><span style="width:' + Math.round(r.placar[m] / r.comparaveis * 100) + '%"></span></div><b>' + r.placar[m] + '</b></div>'; }).join('') +
+      '<p class="nota">Amostra pequena, de um único fim de semana e de produtos que casaram por categoria. Serve para testar o app, não para concluir qual mercado é mais barato.</p>'
+    : '';
+}
+function renderResumo() {
+  const total = state.ofertas.length;
+  if (!total) { $('#resumo').textContent = 'Nenhuma oferta carregada.'; return; }
+  const r = montarGrupos(state.ofertas, { busca: '', ocultos: {}, tenho: mapaTenho(), so2: false, ocultarVencidas: false, ordem: 'az', hoje: hojeISO() });
+  $('#resumo').textContent = total + ' ofertas de ' + mercados().length + ' mercados, com ' + r.comparaveis + ' produtos comparáveis.';
+}
+
+// ---------- Renderização: Ofertas (revisão) ----------
+function renderTabela() {
+  const q = semAcento($('#filtro-tabela').value);
+  const linhas = state.ofertas.filter(function (o) {
+    return !q || semAcento([o.supermercado, o.produto, o.marca, o.produto_generico, o.categoria].join(' ')).indexOf(q) >= 0;
+  });
+  $('#contagem-tabela').textContent = linhas.length + ' de ' + state.ofertas.length + ' ofertas';
+  $('#corpo-tabela').innerHTML = linhas.map(function (o) {
+    const menor = o.preco_fidelidade != null ? o.preco_fidelidade : o.preco_normal;
+    const b = precoBase(menor, o.quantidade, o.unidade);
+    const cond = [o.condicao, o.observacao].filter(Boolean).join(' / ');
+    const val = (o.validade_de || o.validade_ate) ? fmtData(o.validade_de) + ' a ' + fmtData(o.validade_ate) : '';
+    return '<tr><td>' + dot(o.supermercado) + ' ' + esc(o.supermercado) + '</td>' +
+      '<td class="num">' + (o.pagina || '') + '</td>' +
+      '<td>' + esc(o.produto) + (o.marca ? '<div class="muted">' + esc(o.marca) + '</div>' : '') + '</td>' +
+      '<td><input type="text" data-grupo="' + esc(o.id) + '" value="' + esc(o.produto_generico) + '" aria-label="Grupo de ' + esc(o.produto) + '"></td>' +
+      '<td class="num">' + fmtQtd(o.quantidade) + ' ' + fmtUn(o.unidade) + '</td>' +
+      '<td><input type="checkbox" data-frac="' + esc(o.id) + '"' + (ehFracionavel(o) ? ' checked' : '') + ' aria-label="Vendido por peso: ' + esc(o.produto) + '"></td>' +
+      '<td class="num">' + (o.preco_normal != null ? brl(o.preco_normal) : '-') + '</td>' +
+      '<td class="num">' + (o.preco_fidelidade != null ? brl(o.preco_fidelidade) : '-') + '</td>' +
+      '<td class="num">' + brl(b.valor) + '/' + b.base + '</td>' +
+      '<td>' + esc(cond) + '</td>' +
+      '<td class="num">' + val + '</td>' +
+      '<td><button type="button" class="btn-sec mini" data-del="' + esc(o.id) + '">Remover</button></td></tr>';
+  }).join('');
+}
+
+// ---------- Lista de compras ----------
+const OPCOES_UN = [['g', 'g'], ['kg', 'kg'], ['ml', 'ml'], ['l', 'L'], ['un', 'un']];
+const LISTA_EXEMPLO = [['Café', 500, 'g'], ['Arroz tipo 1', 5, 'kg'], ['Óleo de soja', 900, 'ml'], ['Açúcar refinado', 1, 'kg'], ['Macarrão semolado', 500, 'g'], ['Maionese', 500, 'g'], ['Papel higiênico folha dupla (12 rolos)', 12, 'un'], ['Queijo mussarela (peça/pedaço)', 300, 'g'], ['Mortadela defumada', 200, 'g'], ['Sobrecoxa de frango', 1, 'kg']];
+function opcoesUn(sel) { return OPCOES_UN.map(function (u) { return '<option value="' + u[0] + '"' + (u[0] === sel ? ' selected' : '') + '>' + u[1] + '</option>'; }).join(''); }
+function nomeCanonico(txt) {
+  const k = semAcento(txt);
+  if (!k) return null;
+  const o = state.ofertas.find(function (x) { return semAcento(x.produto_generico || x.produto) === k; });
+  return o ? (o.produto_generico || o.produto) : null;
+}
+function padraoItem(nome) {
+  const pt = pacoteTipico(state.ofertas, semAcento(nome));
+  return pt ? exibirQuantidade(pt.v, pt.base) : { q: 1, un: 'un' };
+}
+function opcoesCesta() { return { ocultos: state.ui.ocultos, tenho: mapaTenho(), ocultarVencidas: state.ui.ocultarVencidas, hoje: hojeISO() }; }
+function msgLista(t) { $('#li-msg').textContent = t || ''; }
+function descItem(it) { return fmtQtd(it.quantidade) + ' ' + fmtUn(it.unidade); }
+function descOferta(l, res, html) {
+  const o = res.o;
+  const nome = html ? esc(o.produto) : o.produto;
+  return nome + ': ' + (res.fracionado ? descItem(l.item) + ' a ' + brl(res.unit) + '/' + l.base : res.pacotes + ' × ' + fmtQtd(o.quantidade) + ' ' + fmtUn(o.unidade));
+}
+function adicionarItem(grupoTxt, qtdTxt, un) {
+  if (!semAcento(grupoTxt)) { msgLista('Digite ou escolha um produto.'); return false; }
+  const nome = nomeCanonico(grupoTxt);
+  if (!nome) { msgLista('Não encontrei “' + grupoTxt + '” nas ofertas. Escolha um nome da lista.'); return false; }
+  if (state.lista.some(function (i) { return semAcento(i.grupo) === semAcento(nome); })) { msgLista('“' + nome + '” já está na lista.'); return false; }
+  let qtd, u = un;
+  if (!String(qtdTxt).trim()) { const p = padraoItem(nome); qtd = p.q; u = p.un; }
+  else {
+    qtd = parseNumero(String(qtdTxt).trim());
+    if (!(qtd > 0)) { msgLista('Quantidade inválida. Use um número maior que zero, como 500 ou 1,5.'); return false; }
+  }
+  state.lista.push({ id: novoId(), grupo: nome, quantidade: qtd, unidade: u });
+  msgLista('');
+  salvar();
+  return true;
+}
+function listaExemplo() {
+  state.lista = [];
+  LISTA_EXEMPLO.forEach(function (x) { const nome = nomeCanonico(x[0]); if (nome) state.lista.push({ id: novoId(), grupo: nome, quantidade: x[1], unidade: x[2] }); });
+  salvar(); renderLista();
+}
+function renomearNaLista(de, para) {
+  const kd = semAcento(de);
+  state.lista.forEach(function (i) { if (semAcento(i.grupo) === kd) i.grupo = para; });
+  const vistos = new Set();
+  state.lista = state.lista.filter(function (i) { const k = semAcento(i.grupo); if (vistos.has(k)) return false; vistos.add(k); return true; });
+}
+function renderListaClubes() {
+  const ms = mercados().filter(function (m) { return programaDe(m); });
+  $('#lista-clubes').innerHTML = ms.length ? '<legend>Meus clubes e cartões</legend>' + ms.map(function (m) {
+    return '<label class="check"><input type="checkbox" data-tenho-l="' + esc(m) + '"' + (state.ui.tenho[m] === false ? '' : ' checked') + '> ' + dot(m) + ' Tenho ' + esc(programaDe(m)) + '</label>';
+  }).join('') : '';
+}
+function renderChips() {
+  const naLista = new Set(state.lista.map(function (i) { return semAcento(i.grupo); }));
+  const gs = resumoGrupos(state.ofertas).filter(function (g) { return g.mercados.size >= 2 && !naLista.has(g.chave); }).sort(function (a, b) { return a.nome.localeCompare(b.nome, 'pt-BR'); });
+  $('#chips-resumo').textContent = 'Escolher entre os produtos comparáveis (' + gs.length + ')';
+  $('#chips').innerHTML = gs.map(function (g) { return '<button type="button" class="chip" data-chip="' + esc(g.nome) + '">' + esc(g.nome) + '</button>'; }).join('');
+}
+function renderItens() {
+  $('#itens-lista').innerHTML = state.lista.length ? state.lista.map(function (it) {
+    return '<div class="item"><div class="inome">' + esc(it.grupo) + '</div>' +
+      '<input type="text" inputmode="decimal" data-li-qtd="' + esc(it.id) + '" value="' + esc(String(it.quantidade).replace('.', ',')) + '" aria-label="Quantidade de ' + esc(it.grupo) + '">' +
+      '<select data-li-un="' + esc(it.id) + '" aria-label="Unidade de ' + esc(it.grupo) + '">' + opcoesUn(it.unidade) + '</select>' +
+      '<button type="button" class="btn-sec mini" data-li-del="' + esc(it.id) + '">Remover</button></div>';
+  }).join('') : '<p class="nota">A lista está vazia.</p>';
+}
+function textoRoteiro(c) {
+  const out = [];
+  Object.keys(c.mix.porMercado).sort().forEach(function (m) {
+    const ls = c.mix.porMercado[m];
+    out.push(m + ' (' + brl(ls.reduce(function (s, l) { return s + l.melhor.res.total; }, 0)) + ')');
+    ls.forEach(function (l) { out.push('- ' + l.item.grupo + ' (' + descItem(l.item) + '), ' + descOferta(l, l.melhor.res, false) + ': ' + brl(l.melhor.res.total)); });
+    out.push('');
+  });
+  out.push('Total: ' + brl(c.mix.total));
+  return out.join('\n');
+}
+function renderCesta() {
+  const el = $('#cesta');
+  if (!state.lista.length) {
+    el.innerHTML = '<div class="vazio"><h2>Sua cesta aparece aqui</h2><p class="muted">Adicione produtos à lista para ver quanto ela custa em cada mercado e onde comprar cada item mais barato.</p><button type="button" class="btn" data-acao="lista-exemplo">Montar uma lista de exemplo</button></div>';
+    return;
+  }
+  const c = calcularCesta(state.ofertas, state.lista, opcoesCesta());
+  const n = c.linhas.length, hoje = hojeISO();
+  const ordem = c.mercados.slice().sort(function (a, b) {
+    const ta = c.totais[a], tb = c.totais[b];
+    if (ta.completo !== tb.completo) return ta.completo ? -1 : 1;
+    return ta.total - tb.total;
+  });
+  const maxCompleto = Math.max.apply(null, ordem.filter(function (m) { return c.totais[m].completo; }).map(function (m) { return c.totais[m].total; }).concat([0]));
+  let h = '<h3>Quanto custa a lista em cada mercado</h3>';
+  h += ordem.map(function (m) {
+    const t = c.totais[m], melhor = m === c.melhorUnico;
+    const larg = t.completo && maxCompleto ? Math.max(6, Math.round(t.total / maxCompleto * 100)) : 0;
+    const delta = t.completo && !melhor && c.melhorUnico ? '+' + Math.round((t.total / c.totais[c.melhorUnico].total - 1) * 100) + '% vs. o mais barato' : '';
+    return '<div class="linha' + (melhor ? ' melhor' : '') + '"><div class="mercado">' + dot(m) + '<span>' + esc(m) + '</span></div><div class="info">' +
+      '<div class="nome">' + (t.completo ? 'Tem todos os ' + n + ' itens' : 'Tem ' + (n - t.faltam.length) + ' de ' + n + ' itens') + (melhor ? '<span class="pill">mais barato</span>' : '') + '</div>' +
+      (t.completo ? '<div class="barra"><span style="width:' + larg + '%"></span></div>' : '<div class="nota">Sem oferta: ' + esc(t.faltam.join(', ')) + '</div>') +
+      '</div><div class="valor"><b>' + brl(t.total) + '</b>' + (t.completo ? '' : '<span>parcial</span>') + (delta ? '<em>' + delta + '</em>' : '') + '</div></div>';
+  }).join('');
+  if (!c.melhorUnico) h += '<p class="nota">Nenhum mercado tem todos os itens da lista. A combinação abaixo usa o que cada um oferece.</p>';
+
+  h += '<h3>Melhor combinação: cada item onde é mais barato</h3>';
+  h += '<p>Total de <b>' + brl(c.mix.total) + '</b>';
+  if (c.melhorUnico && !c.mix.semOferta.length) {
+    const eco = c.totais[c.melhorUnico].total - c.mix.total;
+    const nm = Object.keys(c.mix.porMercado).length;
+    h += eco > 0.005
+      ? '. Economia de <b>' + brl(eco) + '</b> (' + Math.round(eco / c.totais[c.melhorUnico].total * 100) + '%) em relação a comprar tudo no ' + esc(c.melhorUnico) + ', mas em ' + nm + ' mercados.'
+      : '. O melhor mercado único já é a melhor combinação.';
+  } else h += '.';
+  h += '</p>';
+  h += Object.keys(c.mix.porMercado).sort(function (a, b) {
+    const sa = c.mix.porMercado[a].reduce(function (s, l) { return s + l.melhor.res.total; }, 0), sb = c.mix.porMercado[b].reduce(function (s, l) { return s + l.melhor.res.total; }, 0);
+    return sb - sa;
+  }).map(function (m) {
+    const ls = c.mix.porMercado[m];
+    const sub = ls.reduce(function (s, l) { return s + l.melhor.res.total; }, 0);
+    return '<div class="mixm"><div class="mnome"><span>' + dot(m) + ' ' + esc(m) + '</span><b>' + brl(sub) + '</b></div><ul>' + ls.map(function (l) {
+      return '<li><div>' + esc(l.item.grupo) + '<div class="nota">' + descOferta(l, l.melhor.res, true) + '</div></div><b>' + brl(l.melhor.res.total) + '</b></li>';
+    }).join('') + '</ul></div>';
+  }).join('');
+  if (c.mix.semOferta.length) {
+    h += '<h3>Itens sem oferta</h3><ul class="nota">' + c.mix.semOferta.map(function (l) {
+      return '<li><b>' + esc(l.item.grupo) + '</b>: ' + (l.existeGrupo ? 'vendido em outra unidade de medida. Ajuste a unidade da quantidade.' : 'nenhuma oferta nos encartes carregados.') + '</li>';
+    }).join('') + '</ul>';
+  }
+  const usadas = [];
+  c.linhas.forEach(function (l) { if (l.melhor) usadas.push(l.melhor.res.o); });
+  const venc = usadas.filter(function (o) { return o.validade_ate && o.validade_ate < hoje; }).length;
+  if (venc) h += '<div class="aviso">' + venc + ' das ' + usadas.length + ' ofertas usadas na combinação já passaram da validade. Vale como teste, não como roteiro de compra.</div>';
+
+  h += '<details class="detalhe"><summary>Detalhe por item e mercado</summary><div class="tabela-wrap"><table style="min-width:36rem"><thead><tr><th>Item</th>' +
+    c.mercados.map(function (m) { return '<th>' + esc(m) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    c.linhas.map(function (l) {
+      return '<tr><td>' + esc(l.item.grupo) + '<div class="nota">' + esc(descItem(l.item)) + '</div></td>' + c.mercados.map(function (m) {
+        const r = l.porMercado[m];
+        if (!r) return '<td class="nota">sem oferta</td>';
+        return '<td class="' + (l.melhor && l.melhor.m === m ? 'cel-melhor' : '') + '"><b>' + brl(r.total) + '</b><div class="nota">' + descOferta(l, r, true) + '</div></td>';
+      }).join('') + '</tr>';
+    }).join('') + '</tbody></table></div></details>';
+  h += '<p class="nota">Itens de embalagem fechada são comprados em embalagens inteiras (arredonda para cima); itens por peso usam a quantidade exata. Limites por CPF e condições “leve X por Y” não entram na conta.</p>';
+  if (Object.keys(c.mix.porMercado).length) {
+    h += '<h3>Roteiro de compras</h3><textarea id="roteiro-txt" rows="9" readonly></textarea><div class="acoes"><button type="button" class="btn" id="btn-copiar-roteiro">Copiar roteiro</button></div>';
+  }
+  el.innerHTML = h;
+  const rt = $('#roteiro-txt');
+  if (rt) rt.value = textoRoteiro(c);
+}
+function copiarRoteiro() {
+  const el = $('#roteiro-txt'), btn = $('#btn-copiar-roteiro');
+  if (!el || !btn) return;
+  const ok = function () { btn.textContent = 'Copiado'; setTimeout(function () { btn.textContent = 'Copiar roteiro'; }, 1800); };
+  const manual = function () {
+    el.focus(); el.select();
+    let feito = false;
+    try { feito = document.execCommand('copy'); } catch (e) { feito = false; }
+    if (feito) ok(); else { btn.textContent = 'Texto selecionado: use Ctrl+C'; setTimeout(function () { btn.textContent = 'Copiar roteiro'; }, 3000); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.value).then(ok, manual);
+  else manual();
+}
+function renderLista() { renderListaClubes(); renderChips(); renderItens(); renderCesta(); }
+
+// ---------- Importar / exportar ----------
+function mostrarRelatorio(r, extra) {
+  let h = '';
+  if (r) {
+    h += '<p class="ok">' + r.importadas + ' oferta(s) importada(s)' + (r.rejeitadas ? ', ' + r.rejeitadas + ' recusada(s)' : '') + (r.duplicadas ? ', ' + r.duplicadas + ' duplicada(s) ignorada(s)' : '') + '.</p>';
+    if (r.regrasAplicadas) h += '<p>' + r.regrasAplicadas + ' oferta(s) agrupada(s) automaticamente pelas regras que você já definiu.</p>';
+  }
+  const erros = (r ? r.erros : []).concat(extra || []);
+  if (erros.length) h += '<p><strong>Erros</strong></p><ul class="err">' + erros.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>';
+  if (r && r.avisos.length) h += '<p><strong>Avisos</strong></p><ul class="av">' + r.avisos.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>';
+  if (r && r.naoLidas.length) h += '<p><strong>Itens que o extrator não conseguiu ler</strong></p><ul>' + r.naoLidas.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>';
+  $('#relatorio').innerHTML = h;
+}
+function chaveSet(lista) { return new Set(lista.map(chaveOferta)); }
+function importar() {
+  const txt = $('#json-in').value.trim();
+  if (!txt) { mostrarRelatorio(null, ['Cole um JSON ou carregue um arquivo.']); return; }
+  let dados;
+  try { dados = JSON.parse(txt); }
+  catch (e) { mostrarRelatorio(null, ['JSON inválido: ' + e.message + '. Confira aspas, vírgulas e se não há texto fora do JSON.']); return; }
+  const r = validarPacotes(dados);
+  if (!r.ofertas.length) { r.importadas = 0; r.duplicadas = 0; mostrarRelatorio(r); return; }
+  let aplicadas = 0;
+  r.ofertas.forEach(function (o) { const antes = o.produto_generico; aplicarRegras(o, state.regras); if (o.produto_generico !== antes) aplicadas++; });
+  r.regrasAplicadas = aplicadas;
+  const modo = document.querySelector('input[name="modo"]:checked').value;
+  let novas = r.ofertas, duplicadas = 0;
+  if (modo === 'substituir') state.ofertas = [];
+  else {
+    const chaves = chaveSet(state.ofertas);
+    novas = r.ofertas.filter(function (o) { const k = chaveOferta(o); if (chaves.has(k)) { duplicadas++; return false; } chaves.add(k); return true; });
+  }
+  state.ofertas = state.ofertas.concat(novas);
+  r.importadas = novas.length; r.duplicadas = duplicadas;
+  salvar(); renderTudo(); mostrarRelatorio(r);
+}
+function carregarExemplo() {
+  const r = validarPacotes(SEED);
+  r.ofertas.forEach(function (o) { aplicarRegras(o, state.regras); });
+  state.ofertas = r.ofertas;
+  state.ui.ocultos = {}; state.ui.tenho = {};
+  r.importadas = r.ofertas.length; r.duplicadas = 0;
+  salvar(); renderTudo(); mostrarRelatorio(r);
+}
+
+// ---------- Contrato ----------
+const PROMPT = [
+  'Você é um extrator de ofertas de encartes de supermercado. Vou anexar as páginas (imagens ou PDF) de UM encarte. Leia todas as páginas e devolva SOMENTE um JSON válido (sem texto antes ou depois e sem markdown), no formato do contrato v1 descrito abaixo.',
+  '',
+  'Regras:',
+  '1. Transcreva o que está impresso. NÃO calcule preço por kg ou litro.',
+  '2. preco_normal = preço sem clube/cartão (o preço "de"). preco_fidelidade = preço exclusivo de clube/cartão (em geral em destaque colorido). Se só existir o preço do clube, use preco_normal = null. Informe o nome do programa no campo "programa" do topo.',
+  '3. Embalagem: "quantidade" (número) + "unidade" (g, kg, ml, l ou un). "cada 100g" vira quantidade 100 e unidade "g". Preço por kg vira quantidade 1 e unidade "kg". Pacote contado por unidades sem peso (ex.: 12 rolos) vira quantidade 12 e unidade "un". Use "fracionavel": true quando o preço vale para o peso que o cliente escolhe (granel, "cada 100g", "kg" no balcão) e false para embalagem fechada.',
+  '4. "produto" = nome como no encarte. "marca" = marca, se houver. "produto_generico" = nome genérico sem marca e sem tamanho (ex.: "Café", "Ketchup"), sempre o mesmo termo para produtos equivalentes. "categoria" = seção do encarte.',
+  '5. Condições (leve 3 por X, limite por CPF, exceções) vão em "condicao". Dúvidas de leitura vão em "observacao".',
+  '6. Datas em AAAA-MM-DD. Se o ano não estiver impresso, assuma o ano corrente e avise em "observacao" do topo. Se a validade valer só para uma loja ou região, escreva em "escopo".',
+  '7. Se não conseguir ler algo com segurança, NÃO invente: omita a oferta e descreva em "nao_lidas".',
+  '',
+  'Formato:',
+  '{',
+  '  "versao": "1",',
+  '  "supermercado": "Nome do mercado",',
+  '  "programa": "Nome do clube/cartão ou null",',
+  '  "validade_de": "AAAA-MM-DD",',
+  '  "validade_ate": "AAAA-MM-DD",',
+  '  "escopo": "ex.: somente loja X, ou null",',
+  '  "observacao": "avisos gerais ou null",',
+  '  "nao_lidas": ["descrição do que não deu para ler"],',
+  '  "ofertas": [',
+  '    {',
+  '      "pagina": 1,',
+  '      "produto": "Café Caboclo 500g",',
+  '      "marca": "Caboclo",',
+  '      "produto_generico": "Café",',
+  '      "categoria": "Mercearia",',
+  '      "quantidade": 500,',
+  '      "unidade": "g",',
+  '      "preco_normal": 26.99,',
+  '      "preco_fidelidade": 24.99,',
+  '      "fracionavel": false,',
+  '      "condicao": null,',
+  '      "observacao": null',
+  '    }',
+  '  ]',
+  '}'
+].join('\n');
+const CAMPOS = [
+  ['versao', 'topo', 'não', 'Sempre "1".'],
+  ['supermercado', 'topo ou oferta', 'sim', 'Nome do mercado.'],
+  ['programa', 'topo ou oferta', 'se houver preço de clube', 'Nome do clube/cartão de fidelidade.'],
+  ['validade_de, validade_ate', 'topo ou oferta', 'recomendado', 'Datas AAAA-MM-DD. Ofertas vencidas ficam marcadas.'],
+  ['escopo', 'topo ou oferta', 'não', 'Restrição de loja/região (ex.: somente Jaboticabal).'],
+  ['observacao', 'topo', 'não', 'Aviso geral do encarte, exibido na importação.'],
+  ['nao_lidas', 'topo', 'não', 'Lista de itens que o extrator não conseguiu ler.'],
+  ['ofertas', 'topo', 'sim', 'Lista de ofertas.'],
+  ['produto', 'oferta', 'sim', 'Nome como no encarte.'],
+  ['quantidade + unidade', 'oferta', 'sim', 'Número e unidade (g, kg, ml, l, un). É a base do cálculo de preço por kg/L/un.'],
+  ['preco_normal, preco_fidelidade', 'oferta', 'pelo menos um', 'Preço sem e com clube/cartão. Aceita 24.99 ou "24,99".'],
+  ['produto_generico', 'oferta', 'recomendado', 'Define quais produtos são comparados entre si.'],
+  ['marca, categoria, pagina, texto_original', 'oferta', 'não', 'Apoio para busca e conferência.'],
+  ['fracionavel', 'oferta', 'não', 'true se o preço é por peso e o cliente escolhe a quantidade (granel, "cada 100g"). Se omitido, o app deduz pelo texto. Usado na lista de compras.'],
+  ['condicao', 'oferta', 'não', 'Leve X por Y, limite por CPF etc. (só exibido; não entra no ranking).']
+];
+const EXEMPLO = {
+  versao: '1', supermercado: 'Savegnago', programa: 'Cartão Savegnago (Save Ganhe)',
+  validade_de: '2026-08-27', validade_ate: '2026-08-30', escopo: 'Jaboticabal',
+  ofertas: [
+    { pagina: 1, produto: 'Café Caboclo 500g', marca: 'Caboclo', produto_generico: 'Café', categoria: 'Mercearia', quantidade: 500, unidade: 'g', preco_normal: 21.90, preco_fidelidade: 19.90 },
+    { pagina: 2, produto: 'Mortadela defumada Seara (cada 100g)', marca: 'Seara', produto_generico: 'Mortadela defumada', quantidade: 100, unidade: 'g', preco_normal: 1.89 }
+  ]
+};
+function renderContrato() {
+  $('#prompt-txt').value = PROMPT;
+  $('#prompt-txt-importar').value = PROMPT;
+  $('#corpo-campos').innerHTML = CAMPOS.map(function (c) { return '<tr><td><code>' + esc(c[0]) + '</code></td><td>' + esc(c[1]) + '</td><td>' + esc(c[2]) + '</td><td>' + esc(c[3]) + '</td></tr>'; }).join('');
+  $('#exemplo-json').textContent = JSON.stringify(EXEMPLO, null, 2);
+}
+function copiarPromptDe(elId, btnId) {
+  const el = $(elId), btn = $(btnId);
+  const ok = function () { btn.textContent = 'Copiado'; setTimeout(function () { btn.textContent = 'Copiar prompt'; }, 1800); };
+  const manual = function () {
+    el.focus(); el.select();
+    let feito = false;
+    try { feito = document.execCommand('copy'); } catch (e) { feito = false; }
+    if (feito) ok(); else { btn.textContent = 'Texto selecionado: use Ctrl+C'; setTimeout(function () { btn.textContent = 'Copiar prompt'; }, 3000); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.value).then(ok, manual);
+  else manual();
+}
+
+// ---------- Extração automática (Gemini, direto do navegador) ----------
+const GEMINI_KEY_STORAGE = 'gemini_api_key_v1';
+function obterChaveGemini() { try { return localStorage.getItem(GEMINI_KEY_STORAGE) || ''; } catch (e) { return ''; } }
+function salvarChaveGemini(v) { try { if (v) localStorage.setItem(GEMINI_KEY_STORAGE, v); else localStorage.removeItem(GEMINI_KEY_STORAGE); } catch (e) { /* sem armazenamento disponível */ } }
+
+const PROMPT_AUTO = [
+  'Você é um extrator de ofertas de encartes de supermercado. Esta é UMA página de UM encarte. Devolva SOMENTE um JSON válido (sem texto antes ou depois e sem markdown), no formato do contrato v1 abaixo.',
+  '',
+  'Regras:',
+  '1. Transcreva o que está impresso. NÃO calcule preço por kg ou litro.',
+  '2. preco_normal = preço sem clube/cartão (o preço "de"). preco_fidelidade = preço exclusivo de clube/cartão (em geral em destaque colorido). Se só existir o preço do clube, use preco_normal = null. Informe o nome do programa no campo "programa" do topo.',
+  '3. Embalagem: "quantidade" (número) + "unidade" (g, kg, ml, l ou un). "cada 100g" vira quantidade 100 e unidade "g". Preço por kg vira quantidade 1 e unidade "kg". Pacote contado por unidades sem peso (ex.: 12 rolos) vira quantidade 12 e unidade "un". Use "fracionavel": true quando o preço vale para o peso que o cliente escolhe (granel, "cada 100g", "kg" no balcão) e false para embalagem fechada.',
+  '4. "produto" = nome como no encarte. "marca" = marca, se houver. "produto_generico" = nome genérico sem marca e sem tamanho (ex.: "Café", "Ketchup"), sempre o mesmo termo para produtos equivalentes. "categoria" = seção do encarte.',
+  '5. Condições (leve 3 por X, limite por CPF, exceções) vão em "condicao". Dúvidas de leitura vão em "observacao".',
+  '6. Datas em AAAA-MM-DD. Se o ano não estiver impresso, assuma {ANO_ATUAL} e avise em "observacao" do topo. Se a validade valer só para uma loja ou região, escreva em "escopo".',
+  '7. Se não conseguir ler algo com segurança, NÃO invente: omita a oferta e descreva em "nao_lidas".',
+  '8. Se esta página não tiver NENHUMA oferta (capa, regras de campanha, propaganda), devolva "ofertas": [] e "nao_lidas": [].',
+  '9. Se o nome do supermercado aparecer nesta página, preencha "supermercado"; senão use "{SUPERMERCADO}".',
+  '',
+  'Formato:',
+  '{',
+  '  "versao": "1", "supermercado": "Nome do mercado", "programa": "Nome do clube/cartão ou null",',
+  '  "validade_de": "AAAA-MM-DD", "validade_ate": "AAAA-MM-DD", "escopo": "ex.: somente loja X, ou null",',
+  '  "observacao": "avisos gerais ou null", "nao_lidas": ["descrição do que não deu para ler"],',
+  '  "ofertas": [ { "produto": "Café Caboclo 500g", "marca": "Caboclo", "produto_generico": "Café", "categoria": "Mercearia",',
+  '    "quantidade": 500, "unidade": "g", "preco_normal": 26.99, "preco_fidelidade": 24.99, "fracionavel": false, "condicao": null, "observacao": null } ]',
+  '}'
+].join('\n');
+
+function esperar(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+
+function arquivoParaBase64(file) {
+  return new Promise(function (resolve, reject) {
+    const fr = new FileReader();
+    fr.onload = function () { resolve(String(fr.result).split(',')[1] || ''); };
+    fr.onerror = function () { reject(new Error('Não consegui ler o arquivo.')); };
+    fr.readAsDataURL(file);
+  });
+}
+
+async function paginasDoArquivo(file) {
+  const nome = (file.name || '').toLowerCase();
+  const ehPdf = file.type === 'application/pdf' || nome.slice(-4) === '.pdf';
+  if (!ehPdf) {
+    const base64 = await arquivoParaBase64(file);
+    return [{ base64: base64, mimeType: file.type || 'image/jpeg', pagina: 1 }];
+  }
+  if (!window.pdfjsLib) throw new Error('A biblioteca de leitura de PDF não carregou (sem conexão com a internet?). Recarregue a página e tente de novo.');
+  if (!pdfjsLib.GlobalWorkerOptions.workerSrc) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+  const buf = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+  const paginas = [];
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const pagina = await pdf.getPage(i);
+    const base = pagina.getViewport({ scale: 1 });
+    const escala = Math.max(1, Math.min(2.2, 1700 / base.width));
+    const viewport = pagina.getViewport({ scale: escala });
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(viewport.width);
+    canvas.height = Math.round(viewport.height);
+    const ctx = canvas.getContext('2d');
+    await pagina.render({ canvasContext: ctx, viewport: viewport }).promise;
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+    paginas.push({ base64: dataUrl.split(',')[1] || '', mimeType: 'image/jpeg', pagina: i });
+  }
+  return paginas;
+}
+
+async function chamarGemini(base64, mimeType, promptTexto, apiKey, modelo) {
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(modelo) + ':generateContent?key=' + encodeURIComponent(apiKey);
+  const body = {
+    contents: [{ parts: [{ text: promptTexto }, { inline_data: { mime_type: mimeType, data: base64 } }] }],
+    generationConfig: { temperature: 0, responseMimeType: 'application/json' }
+  };
+  const TENTATIVAS_GEMINI = 5;
+  for (let tentativa = 1; tentativa <= TENTATIVAS_GEMINI; tentativa++) {
+    let resp;
+    try {
+      resp = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    } catch (e) {
+      throw new Error('Não consegui conectar à API do Gemini pelo navegador. Se você está vendo este app pelo link do claude.ai, baixe o arquivo e abra-o direto no seu computador — a prévia hospedada bloqueia chamadas a sites externos por segurança.');
+    }
+    // 429 = limite de requisições da sua chave; 503/500/504 = sobrecarga temporária do servidor do Gemini. Em ambos vale tentar de novo.
+    if (resp.status === 429 || resp.status === 503 || resp.status === 500 || resp.status === 504) {
+      if (tentativa < TENTATIVAS_GEMINI) { await esperar(9000 * tentativa); continue; }
+    }
+    if (!resp.ok) {
+      let msg = resp.status + ' ' + resp.statusText;
+      try { const j = await resp.json(); if (j && j.error && j.error.message) msg = j.error.message; } catch (e) { /* mantém msg padrão */ }
+      throw new Error('Erro da API do Gemini: ' + msg);
+    }
+    const dados = await resp.json();
+    const partes = dados && dados.candidates && dados.candidates[0] && dados.candidates[0].content && dados.candidates[0].content.parts;
+    const texto = partes && partes[0] && partes[0].text;
+    if (!texto) throw new Error('A API não devolveu texto para esta página.');
+    try { return JSON.parse(texto); }
+    catch (e) { throw new Error('A resposta da API não veio em JSON válido.'); }
+  }
+  throw new Error('A API do Gemini não respondeu após ' + TENTATIVAS_GEMINI + ' tentativas (limite de requisições ou sobrecarga temporária do servidor). Aguarde alguns minutos e tente de novo.');
+}
+
+function juntarPaginasJS(resultadosPorPagina, supermercadoHint) {
+  const topo = { versao: '1', supermercado: null, programa: null, validade_de: null, validade_ate: null, escopo: null };
+  const ofertas = [], naoLidas = [], obsExtra = [];
+  resultadosPorPagina.forEach(function (par) {
+    const pagina = par[0], r = par[1] || {};
+    ['supermercado', 'programa', 'validade_de', 'validade_ate', 'escopo'].forEach(function (c) {
+      if (!topo[c] && r[c]) topo[c] = r[c];
+    });
+    if (r.observacao) obsExtra.push('[pág. ' + pagina + '] ' + r.observacao);
+    (r.ofertas || []).forEach(function (o) {
+      const copia = Object.assign({}, o);
+      copia.pagina = pagina;
+      ofertas.push(copia);
+    });
+    (r.nao_lidas || []).forEach(function (nl) { naoLidas.push('[pág. ' + pagina + '] ' + nl); });
+  });
+  if (!topo.supermercado && supermercadoHint) topo.supermercado = supermercadoHint;
+  topo.observacao = obsExtra.length ? obsExtra.join('; ') : null;
+  topo.nao_lidas = naoLidas;
+  topo.ofertas = ofertas;
+  return topo;
+}
+
+let extracaoEmAndamento = false;
+async function executarExtracaoAutomatica() {
+  if (extracaoEmAndamento) return;
+  const arqInput = $('#arq-encarte');
+  const file = arqInput && arqInput.files && arqInput.files[0];
+  const statusEl = $('#auto-status');
+  const barra = $('#auto-barra'), barraFill = $('#auto-barra-fill');
+  const btn = $('#btn-extrair-auto');
+  if (!file) { statusEl.textContent = 'Selecione o PDF ou a imagem do encarte no passo 1 primeiro.'; return; }
+  const apiKey = $('#gemini-key').value.trim();
+  if (!apiKey) { statusEl.textContent = 'Cole sua chave de API do Gemini no campo acima.'; return; }
+  const modelo = ($('#gemini-modelo').value || 'gemini-3.8-flash').trim();
+  const supHint = $('#gemini-supermercado').value.trim();
+  salvarChaveGemini(apiKey);
+
+  extracaoEmAndamento = true;
+  btn.disabled = true;
+  const textoOriginalBtn = btn.textContent;
+  btn.textContent = 'Extraindo…';
+  barra.hidden = false; barraFill.style.width = '0%';
+  statusEl.textContent = 'Lendo páginas do arquivo…';
+  try {
+    const paginas = await paginasDoArquivo(file);
+    const resultados = [];
+    const anoAtual = new Date().getFullYear();
+    for (let i = 0; i < paginas.length; i++) {
+      const p = paginas[i];
+      statusEl.textContent = 'Extraindo página ' + (i + 1) + ' de ' + paginas.length + '…';
+      barraFill.style.width = Math.round((i / paginas.length) * 100) + '%';
+      const promptTexto = PROMPT_AUTO.replace('{ANO_ATUAL}', anoAtual).replace('{SUPERMERCADO}', supHint || 'desconhecido');
+      try {
+        const r = await chamarGemini(p.base64, p.mimeType, promptTexto, apiKey, modelo);
+        resultados.push([p.pagina, r]);
+      } catch (e) {
+        resultados.push([p.pagina, { ofertas: [], nao_lidas: ['[erro ao extrair] ' + e.message] }]);
+        statusEl.textContent = 'Página ' + p.pagina + ': ' + e.message;
+      }
+      if (i < paginas.length - 1) await esperar(4000);
+    }
+    barraFill.style.width = '100%';
+    const pacote = juntarPaginasJS(resultados, supHint);
+    $('#json-in').value = JSON.stringify(pacote, null, 2);
+    const nOfertas = pacote.ofertas.length;
+    const nFalhas = pacote.nao_lidas.filter(function (t) { return t.indexOf('[erro ao extrair]') >= 0; }).length;
+    statusEl.textContent = 'Extração concluída: ' + nOfertas + ' oferta(s) de ' + paginas.length + ' página(s)' +
+      (nFalhas ? ', ' + nFalhas + ' página(s) com erro' : '') + '. Revise o JSON abaixo e clique em “Validar e importar”.';
+  } catch (e) {
+    statusEl.textContent = 'Não foi possível extrair: ' + e.message;
+  } finally {
+    extracaoEmAndamento = false;
+    btn.disabled = false;
+    btn.textContent = textoOriginalBtn;
+    setTimeout(function () { barra.hidden = true; barraFill.style.width = '0%'; }, 1500);
+  }
+}
+
+let arqPreviewUrl = null;
+function mostrarArquivoEncarte(file) {
+  const el = $('#arq-preview');
+  if (arqPreviewUrl) { URL.revokeObjectURL(arqPreviewUrl); arqPreviewUrl = null; }
+  if (!file) { el.hidden = true; el.innerHTML = ''; return; }
+  const kb = Math.round(file.size / 1024);
+  const tam = kb > 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB';
+  let miolo;
+  if (/^image\//.test(file.type)) {
+    arqPreviewUrl = URL.createObjectURL(file);
+    miolo = '<img src="' + arqPreviewUrl + '" alt="">';
+  } else {
+    miolo = '<div class="arq-icone">PDF</div>';
+  }
+  el.hidden = false;
+  el.innerHTML = miolo + '<div class="arq-info"><div>' + esc(file.name) + '</div><div class="nota">' + tam + ' — anexe este arquivo na conversa com o Claude, junto com o prompt acima.</div></div>';
+}
+
+// ---------- Abas, tema e eventos ----------
+function mostrarAba(nome) {
+  state.ui.aba = nome;
+  document.querySelectorAll('[data-painel]').forEach(function (p) { p.hidden = p.dataset.painel !== nome; });
+  document.querySelectorAll('[data-aba]').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.aba === nome ? 'true' : 'false'); });
+  if (nome === 'ofertas') renderTabela();
+  if (nome === 'lista') renderLista();
+  salvar();
+}
+const TEMAS = ['auto', 'claro', 'escuro'];
+function aplicarTema() {
+  const t = state.ui.tema || 'auto';
+  if (t === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', t === 'claro' ? 'light' : 'dark');
+  $('#btn-tema').textContent = 'Tema: ' + (t === 'auto' ? 'automático' : t);
+}
+let sugestoes = [];
+function renderSugestoes() {
+  sugestoes = sugerirJuncoes(state.ofertas, state.ignoradas);
+  const grupos = Array.from(new Set(state.ofertas.map(function (o) { return o.produto_generico; }))).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
+  $('#lista-grupos').innerHTML = grupos.map(function (g) { return '<option value="' + esc(g) + '"></option>'; }).join('');
+  $('#sugestoes').innerHTML = sugestoes.length
+    ? '<p><strong>' + sugestoes.length + (sugestoes.length === 1 ? ' sugestão' : ' sugestões') + ' de casamento</strong></p>' + sugestoes.map(function (s, i) {
+        return '<div class="sug"><div><b>' + esc(s.de) + '</b> <span class="muted">(' + esc(s.mercadosDe.join(', ')) + ')</span> parece ser o mesmo que <b>' + esc(s.para) + '</b> <span class="muted">(' + esc(s.mercadosPara.join(', ')) + ')</span></div>' +
+          '<div class="acoes"><button type="button" class="btn mini" data-sug-juntar="' + i + '">Juntar em “' + esc(s.para) + '”</button><button type="button" class="btn-sec mini" data-sug-ignorar="' + i + '">Não é o mesmo</button></div></div>';
+      }).join('')
+    : '<p class="nota">Nenhuma sugestão agora. Produtos vendidos em um mercado só, com nome parecido com o de outro, aparecem aqui.</p>';
+  const nr = Object.keys(state.regras.produto).length + Object.keys(state.regras.generico).length;
+  $('#regras-info').textContent = nr ? nr + ' regra(s) memorizada(s), aplicadas sozinhas nos próximos encartes.' : 'Nenhuma regra memorizada ainda.';
+  $('#aviso-sugestoes').innerHTML = sugestoes.length
+    ? '<div class="aviso">' + sugestoes.length + (sugestoes.length === 1 ? ' sugestão' : ' sugestões') + ' para casar produtos entre mercados. <button type="button" class="btn-sec mini" data-aba="ofertas">Ver sugestões</button></div>'
+    : '';
+}
+function renderTudo() {
+  renderResumo(); renderFiltros(); renderSugestoes(); renderComparar(); renderLista();
+  if (state.ui.aba === 'ofertas') renderTabela();
+}
+
+let confirmaLimpar = null;
+let confirmaEsquecer = null;
+let confirmaLimparLista = null;
+document.addEventListener('click', function (e) {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.aba) { mostrarAba(t.dataset.aba); return; }
+  if (t.dataset.acao === 'exemplo' || t.id === 'btn-exemplo') { carregarExemplo(); return; }
+  if (t.dataset.del) {
+    state.ofertas = state.ofertas.filter(function (o) { return o.id !== t.dataset.del; });
+    salvar(); renderResumo(); renderFiltros(); renderSugestoes(); renderComparar(); renderTabela(); return;
+  }
+  if (t.dataset.sugJuntar !== undefined) {
+    const s = sugestoes[Number(t.dataset.sugJuntar)];
+    if (s && juntarGrupos(state.ofertas, s.de, s.para, state.regras)) { renomearNaLista(s.de, s.para); salvar(); renderTudo(); }
+    return;
+  }
+  if (t.dataset.sugIgnorar !== undefined) {
+    const s = sugestoes[Number(t.dataset.sugIgnorar)];
+    if (s) { state.ignoradas[s.par] = true; salvar(); renderSugestoes(); }
+    return;
+  }
+  if (t.id === 'btn-juntar') {
+    const de = $('#jg-de').value.trim(), para = $('#jg-para').value.trim();
+    const n = juntarGrupos(state.ofertas, de, para, state.regras);
+    if (n) { renomearNaLista(de, para); salvar(); $('#jg-de').value = ''; $('#jg-para').value = ''; renderTudo(); $('#jg-msg').textContent = n + ' oferta(s) movida(s) para “' + para + '”.'; }
+    else $('#jg-msg').textContent = 'Não encontrei o grupo de origem, ou origem e destino são iguais. Escolha nomes da lista.';
+    return;
+  }
+  if (t.id === 'btn-esquecer') {
+    if (confirmaEsquecer) {
+      clearTimeout(confirmaEsquecer); confirmaEsquecer = null;
+      state.regras = { produto: {}, generico: {} }; state.ignoradas = {}; salvar(); renderSugestoes(); t.textContent = 'Esquecer regras';
+    } else {
+      t.textContent = 'Clique de novo para confirmar';
+      confirmaEsquecer = setTimeout(function () { confirmaEsquecer = null; t.textContent = 'Esquecer regras'; }, 4000);
+    }
+    return;
+  }
+  if (t.dataset.acao === 'lista-exemplo') { listaExemplo(); return; }
+  if (t.id === 'btn-add-item') {
+    if (adicionarItem($('#li-grupo').value, $('#li-qtd').value, $('#li-un').value)) {
+      $('#li-grupo').value = ''; $('#li-qtd').value = ''; $('#li-qtd').dataset.auto = '';
+      renderLista();
+    }
+    return;
+  }
+  if (t.dataset.chip !== undefined) { if (adicionarItem(t.dataset.chip, '', 'un')) renderLista(); return; }
+  if (t.dataset.liDel !== undefined) { state.lista = state.lista.filter(function (i) { return i.id !== t.dataset.liDel; }); salvar(); renderLista(); return; }
+  if (t.id === 'btn-limpar-lista') {
+    if (confirmaLimparLista) {
+      clearTimeout(confirmaLimparLista); confirmaLimparLista = null;
+      state.lista = []; salvar(); renderLista(); t.textContent = 'Limpar lista';
+    } else {
+      t.textContent = 'Clique de novo para confirmar';
+      confirmaLimparLista = setTimeout(function () { confirmaLimparLista = null; t.textContent = 'Limpar lista'; }, 4000);
+    }
+    return;
+  }
+  if (t.id === 'btn-copiar-roteiro') { copiarRoteiro(); return; }
+  if (t.id === 'btn-importar') { importar(); return; }
+  if (t.id === 'btn-exportar') {
+    $('#json-in').value = JSON.stringify(exportarPacotes(state.ofertas), null, 2);
+    $('#relatorio').innerHTML = '<p class="ok">JSON atual (' + state.ofertas.length + ' ofertas) colocado na caixa ao lado. Copie e guarde onde quiser.</p>';
+    return;
+  }
+  if (t.id === 'btn-limpar') {
+    if (confirmaLimpar) {
+      clearTimeout(confirmaLimpar); confirmaLimpar = null;
+      state.ofertas = []; salvar(); renderTudo(); t.textContent = 'Apagar todas as ofertas';
+      $('#relatorio').innerHTML = '<p class="ok">Todas as ofertas foram apagadas.</p>';
+    } else {
+      t.textContent = 'Clique de novo para confirmar';
+      confirmaLimpar = setTimeout(function () { confirmaLimpar = null; t.textContent = 'Apagar todas as ofertas'; }, 4000);
+    }
+    return;
+  }
+  if (t.id === 'btn-copiar') { copiarPromptDe('#prompt-txt', '#btn-copiar'); return; }
+  if (t.id === 'btn-copiar-importar') { copiarPromptDe('#prompt-txt-importar', '#btn-copiar-importar'); return; }
+  if (t.id === 'btn-extrair-auto') { executarExtracaoAutomatica(); return; }
+  if (t.id === 'btn-tema') {
+    state.ui.tema = TEMAS[(TEMAS.indexOf(state.ui.tema || 'auto') + 1) % TEMAS.length];
+    aplicarTema(); salvar();
+  }
+});
+document.addEventListener('input', function (e) {
+  if (e.target.id === 'busca') { state.ui.busca = e.target.value; renderComparar(); }
+  else if (e.target.id === 'li-qtd') e.target.dataset.auto = '';
+  else if (e.target.id === 'filtro-tabela') renderTabela();
+});
+document.addEventListener('change', function (e) {
+  const t = e.target;
+  if (t.id === 'gemini-mostrar-chave') { $('#gemini-key').type = t.checked ? 'text' : 'password'; return; }
+  if (t.dataset.mostrar !== undefined) { state.ui.ocultos[t.dataset.mostrar] = !t.checked; salvar(); renderComparar(); renderListaClubes(); renderCesta(); renderChips(); }
+  else if (t.dataset.tenho !== undefined) { state.ui.tenho[t.dataset.tenho] = t.checked; salvar(); renderComparar(); renderListaClubes(); renderCesta(); }
+  else if (t.dataset.tenhoL !== undefined) { state.ui.tenho[t.dataset.tenhoL] = t.checked; salvar(); renderFiltros(); renderComparar(); renderCesta(); }
+  else if (t.dataset.frac !== undefined) {
+    const o = state.ofertas.find(function (x) { return x.id === t.dataset.frac; });
+    if (o) { o.fracionavel = t.checked; salvar(); renderCesta(); }
+  }
+  else if (t.dataset.liQtd !== undefined) {
+    const it = state.lista.find(function (x) { return x.id === t.dataset.liQtd; });
+    const v = parseNumero(t.value.trim());
+    if (it && v > 0) { it.quantidade = v; salvar(); renderCesta(); }
+    else if (it) { t.value = String(it.quantidade).replace('.', ','); msgLista('Quantidade inválida. Use um número maior que zero.'); }
+  }
+  else if (t.dataset.liUn !== undefined) {
+    const it = state.lista.find(function (x) { return x.id === t.dataset.liUn; });
+    if (it) { it.unidade = t.value; salvar(); renderCesta(); }
+  }
+  else if (t.id === 'li-grupo') {
+    const nome = nomeCanonico(t.value), q = $('#li-qtd');
+    if (nome && (!q.value.trim() || q.dataset.auto === '1')) {
+      const p = padraoItem(nome);
+      q.value = String(p.q).replace('.', ','); q.dataset.auto = '1'; $('#li-un').value = p.un;
+    }
+  }
+  else if (t.id === 'so2') { state.ui.so2 = t.checked; salvar(); renderComparar(); }
+  else if (t.id === 'ocultar-vencidas') { state.ui.ocultarVencidas = t.checked; salvar(); renderComparar(); }
+  else if (t.id === 'ordem') { state.ui.ordem = t.value; salvar(); renderComparar(); }
+  else if (t.dataset.grupo !== undefined) {
+    const o = state.ofertas.find(function (x) { return x.id === t.dataset.grupo; });
+    if (o) {
+      o.produto_generico = t.value.trim() || o.produto; t.value = o.produto_generico;
+      registrarGrupoOferta(o, o.produto_generico, state.regras);
+      salvar(); renderResumo(); renderSugestoes(); renderComparar();
+    }
+  }
+  else if (t.id === 'arquivo' && t.files && t.files[0]) {
+    const fr = new FileReader();
+    fr.onload = function () { $('#json-in').value = String(fr.result || ''); $('#relatorio').innerHTML = '<p class="ok">Arquivo carregado na caixa. Clique em “Validar e importar”.</p>'; };
+    fr.onerror = function () { mostrarRelatorio(null, ['Não consegui ler o arquivo.']); };
+    fr.readAsText(t.files[0]);
+  }
+  else if (t.id === 'arq-encarte') { mostrarArquivoEncarte(t.files && t.files[0] ? t.files[0] : null); }
+});
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' && (e.target.id === 'li-grupo' || e.target.id === 'li-qtd')) { e.preventDefault(); $('#btn-add-item').click(); }
+});
+
+// ---------- Início ----------
+if (!carregar()) {
+  const r = validarPacotes(SEED);
+  state.ofertas = r.ofertas;
+}
+renderContrato();
+aplicarTema();
+renderTudo();
+mostrarAba(state.ui.aba || 'comparar');
+$('#gemini-key').value = obterChaveGemini();
+})();
+</script>
+</body>
+</html>
